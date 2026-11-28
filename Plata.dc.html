@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" href="favicon.png?v=2">
+<!-- PostHog: page views, a few custom events and heatmaps. No replay, autocapture, surveys or flags. -->
+<script>
+    !function(t,e){var o,n,p,r;e.__SV||(window.posthog && window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}p||((p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",p.onerror=function(){p=null},(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r));var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}),Object.defineProperty(u.people,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(){return u.toString(1)+".people (stub)"}}),o="du fu pu gu bu init Vu Gu zu Uu Ku el Wu Xu qu rc oc ac lc uc cc capture getExtension Qu cu fc calculateEventProperties dc register register_once register_for_session unregister unregister_for_session bc Bu gc getFeatureFlag getFeatureFlagPayload getFeatureFlagResult getAllFeatureFlags isFeatureEnabled reloadFeatureFlags updateFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSurveysLoaded onSessionId getSurveys getActiveMatchingSurveys onActiveMatchingSurveysChanged renderSurvey displaySurvey cancelPendingSurvey canRenderSurvey canRenderSurveyAsync identify setPersonProperties unsetPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset wc shutdown setIdentity clearIdentity get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException addExceptionStep captureLog startExceptionAutocapture stopExceptionAutocapture loadToolbar get_property getSessionProperty mc ec createPersonProfile setInternalOrTestUser yc Su wu opt_in_capturing opt_out_capturing ku has_opted_in_capturing has_opted_out_capturing get_explicit_consent_status is_capturing clear_opt_in_out_capturing Yu debug il Os getPageViewId captureTraceFeedback captureTraceMetric Ou".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+    posthog.init('phc_oBhD6PnEsdBfpRVgoYZJhS7HiNhBu589DcTwhUzNuvYk', {
+        api_host: 'https://us.i.posthog.com',
+        defaults: '2026-05-30',
+        cookieless_mode: 'always',
+        person_profiles: 'never',
+        autocapture: false,
+        capture_heatmaps: true,
+        capture_dead_clicks: false,
+        rageclick: false,
+        disable_session_recording: true,
+        disable_surveys: true,
+        advanced_disable_feature_flags: true,
+        capture_exceptions: false,
+        capture_performance: false,
+    })
+</script>
+<link rel="stylesheet" href="type.css?v=6">
+<link rel="stylesheet" href="lang.css?v=4">
+<link rel="stylesheet" href="cursor.css?v=1">
+<script src="cursor.js?v=1" defer></script>
+<script src="lang.js?v=3"></script>
+<script src="i18n/site-texts.js?v=13"></script>
+<script src="i18n/case-texts.js?v=8"></script>
+<link rel="stylesheet" href="plata.css?v=15">
+<script src="plata.js?v=15"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+
+<helmet>
+<title>Plata — QR Cash Withdrawal · Asya Gaifullina</title>
+<meta name="description" content="Plata case study: cardless cash withdrawal with a one-time QR, from the user flow to motion.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500&amp;display=swap">
+<link rel="preload" as="image" href="assets/plata-cover.webp" fetchpriority="high">
+<style>
+html,body{margin:0;background:#fff;overflow-x:clip;-webkit-text-size-adjust:100%}
+*,*::before,*::after{box-sizing:border-box}
+h1,h2,h3,p,ul,li{margin:0;padding:0;font:inherit}
+ul{list-style:none}
+a{color:inherit;text-decoration:none;transition:opacity .2s ease}
+a:hover{opacity:.6}
+a:focus-visible{outline:2px solid rgb(205,188,39);outline-offset:4px;border-radius:4px}
+video{display:block}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+[data-reveal="off"]{opacity:0;transform:translate3d(0,20px,0)}
+[data-reveal="in"]{opacity:1;transform:none;transition:opacity .55s ease-out,transform .55s ease-out}
+@media (prefers-reduced-motion: reduce){[data-reveal]{opacity:1!important;transform:none!important}}
+</style>
+</helmet>
+<div data-screen-label="Plata case" style="min-height: 100vh; display: flex; flex-direction: column; padding: var(--s-page); background: #fff; color: rgb(39,32,40); font-family: 'Forma DJR Cyrillic Text', Onest, 'Helvetica Neue', Arial, sans-serif;">
+  <header style="display: flex; flex-direction: column; gap: var(--s-header);">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 16px;">
+      <a href="{{ homeHref }}" aria-label="{{ t.home_label }}" class="site-avatar" style-hover="opacity: 0.85;" style="display: block; opacity: 1; transition: opacity .25s ease; background: url(assets/avatar.webp) 50.31% 77.86% / 146.957% 145.538% no-repeat;"></a>
+      <div class="lang-switch" data-lang-switch role="group" aria-label="{{ t.lang_label }}"><button type="button" class="lang-opt" data-lang-option="en" lang="en" aria-label="English"><span class="lang-label">EN</span></button><button type="button" class="lang-opt" data-lang-option="ru" lang="ru" aria-label="Русский"><span class="lang-label">RU</span></button></div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: var(--s-title);">
+      <h1 style="font-weight: 400; font-size: var(--t-title); line-height: 1.2; color: rgb(39,32,40); text-box: trim-both cap alphabetic;">Plata</h1>
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px;">
+        <p style="flex: 1 1 auto; max-width: 900px; font-weight: 300; font-size: var(--t-body); line-height: 1.3; color: rgb(0,0,0); text-box: trim-both cap alphabetic;">{{ t.subtitle }}</p>
+        <ul aria-label="{{ t.tags_label }}" style="display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 8px; font-weight: 300; font-size: var(--t-body); line-height: 1.1667; color: rgb(157,157,157); white-space: nowrap;">
+          <li style="text-box: trim-both cap alphabetic;">iOS</li>
+          <li style="text-box: trim-both cap alphabetic;">B2C</li>
+          <li style="text-box: trim-both cap alphabetic;">{{ t.tag_fintech }}</li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <main style="display: flex; flex-direction: column; gap: var(--s-block); margin-top: var(--s-hero);">
+    <div style="container-type: inline-size;">
+      <img src="assets/plata-cover.webp" alt="{{ t.hero_alt }}" fetchpriority="high" decoding="async" width="2380" height="1278" style="display: block; width: 100%; height: var(--cover-h, calc(100cqw * 0.54373 + 53.5px)); object-fit: cover; object-position: 50% 40%; border-radius: clamp(17.243px, calc(17.243px + (100vw - 375px) * 0.0017949), 20px); background: rgb(243,242,243);">
+    </div>
+
+    <section class="pl-sec">
+      <h2>{{ t.context_label }}</h2>
+      <div class="pl-sec-body">
+        <h3>{{ t.context_heading }}</h3>
+        <div class="pl-text"><p>{{ t.context_text0 }}</p><p>{{ t.context_text1 }}</p><p>{{ t.context_text3 }}</p></div>
+        <div>
+          <div class="pl-row"><h4>{{ t.context_row1_title }}</h4><div class="pl-text"><p>{{ t.context_row1_text }}</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pl-sec">
+      <h2>{{ t.research_label }}</h2>
+      <div class="pl-sec-body">
+        <h3>{{ t.research_heading }}</h3>
+        <div class="pl-text"><p>{{ t.research_text1 }}</p><p>{{ t.research_text2 }}</p></div>
+      </div>
+    </section>
+
+    <div style="container-type: inline-size;">
+      <div ref="{{ showRef }}" class="pl-panel pl-story pl-show" role="img" aria-label="{{ t.show_alt }}">
+        <div class="pl-phone-box" data-phone data-shots="e-onb2" aria-hidden="true"></div>
+        <div class="pl-phone-box" data-phone data-shots="q-amount-ready" aria-hidden="true"></div>
+        <div class="pl-phone-box" data-phone data-shots="c-qr" aria-hidden="true"></div>
+        <div class="pl-phone-box" data-phone data-shots="a-map1,a-detail" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <section class="pl-sec">
+      <h2>{{ t.flow_label }}</h2>
+      <div class="pl-sec-body">
+        <h3>{{ t.flow_heading }}</h3>
+        <div class="pl-text"><p>{{ t.flow_text }}</p></div>
+      </div>
+    </section>
+    <div style="container-type: inline-size;">
+      <div ref="{{ flowRef }}" class="pl-panel pl-flow" tabindex="0" role="group" aria-label="{{ t.flow_alt }}" data-alt="{{ t.flow_alt }}">
+        <div class="pl-flow-canvas" data-flow-canvas></div>
+        <p class="pl-flow-hint" data-flow-hint>{{ t.flow_hint }}</p>
+        <div class="pl-flow-ui">
+          <button type="button" class="pl-flow-btn" data-flow-act="out" aria-label="{{ t.zoom_out }}"><svg viewBox="0 0 18 18" fill="none"><path d="M4 9h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+          <button type="button" class="pl-flow-btn" data-flow-act="in" aria-label="{{ t.zoom_in }}"><svg viewBox="0 0 18 18" fill="none"><path d="M4 9h10M9 4v10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+          <button type="button" class="pl-flow-btn" data-flow-act="fit" aria-label="{{ t.zoom_fit }}"><svg viewBox="0 0 18 18" fill="none"><path d="M3 7V3h4M15 7V3h-4M3 11v4h4M15 11v4h-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <section class="pl-sec">
+      <h2>{{ t.refs_label }}</h2>
+      <div class="pl-sec-body">
+        <h3>{{ t.refs_heading }}</h3>
+        <div class="pl-text"><p>{{ t.refs_text }}</p></div>
+        <div>
+          <div class="pl-row"><h4>Santander <span class="pl-row-tag">· {{ t.refs_row1_tag }}</span></h4><div class="pl-text"><p>{{ t.refs_row1_text }}</p></div></div>
+          <div class="pl-row"><h4>{{ t.refs_row2_name }} <span class="pl-row-tag">· {{ t.refs_row2_tag }}</span></h4><div class="pl-text"><p>{{ t.refs_row2_text }}</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pl-sec">
+      <h2>{{ t.hyp_label }}</h2>
+      <div class="pl-sec-body">
+        <h3>{{ t.hyp_heading }}</h3>
+        <div>
+          <div class="pl-row"><h4>{{ t.hyp_row1_title }}</h4><div class="pl-text"><p>{{ t.hyp_row1_text }}</p></div></div>
+          <div class="pl-row"><h4>{{ t.hyp_row2_title }}</h4><div class="pl-text"><p>{{ t.hyp_row2_text }}</p></div></div>
+          <div class="pl-row"><h4>{{ t.hyp_row3_title }}</h4><div class="pl-text"><p>{{ t.hyp_row3_text }}</p></div></div>
+          <div class="pl-row"><h4>{{ t.hyp_row4_title }}</h4><div class="pl-text"><p>{{ t.hyp_row4_text }}</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pl-sec">
+      <h2>{{ t.entry_label }}</h2>
+      <div class="pl-sec-body">
+        <h3>{{ t.entry_heading }}</h3>
+        <div class="pl-text"><p>{{ t.entry_th1 }}</p><p>{{ t.entry_th2 }}</p></div>
+      </div>
+    </section>
+    <div style="container-type: inline-size;">
+      <div ref="{{ entryRef }}" class="pl-panel pl-story" role="img" aria-label="{{ t.entry_alt }}">
+        <div class="pl-phone-box" data-phone aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <section class="pl-sec">
+      <h2>{{ t.amount_label }}</h2>
+      <div class="pl-sec-body">
+        <h3>{{ t.amount_heading }}</h3>
+        <div class="pl-text"><p>{{ t.amount_th1 }}</p><p>{{ t.amount_th2 }}</p><p>{{ t.amount_th3 }}</p></div>
+      </div>
+    </section>
+    <div style="container-type: inline-size;">
+      <div ref="{{ amountRef }}" class="pl-panel pl-story" role="img" aria-label="{{ t.amount_alt }}">
+        <div class="pl-phone-box" data-phone aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <section class="pl-sec">
+      <h2>{{ t.qr_label }}</h2>
+      <div class="pl-sec-body">
+        <h3>{{ t.qr_heading }}</h3>
+        <div class="pl-text"><p>{{ t.qr_th1 }}</p><p>{{ t.qr_th2 }} {{ t.qr_th3 }}</p></div>
+      </div>
+    </section>
+    <div style="container-type: inline-size;">
+      <div ref="{{ qrRef }}" class="pl-panel pl-story" role="img" aria-label="{{ t.qr_alt }}">
+        <div class="pl-phone-box" data-phone aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <section class="pl-sec">
+      <h2>{{ t.share_label }}</h2>
+      <div class="pl-sec-body">
+        <h3>{{ t.share_heading }}</h3>
+        <div class="pl-text"><p>{{ t.share_th1 }}</p><p>{{ t.share_th2 }}</p></div>
+      </div>
+    </section>
+    <div style="container-type: inline-size;">
+      <div ref="{{ shareRef }}" class="pl-panel pl-story" role="img" aria-label="{{ t.share_alt }}">
+        <div class="pl-phone-box" data-phone aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <section class="pl-sec">
+      <h2>{{ t.dead_label }}</h2>
+      <div class="pl-sec-body">
+        <h3>{{ t.dead_heading }}</h3>
+        <div class="pl-text"><p>{{ t.dead_th1 }}</p><p>{{ t.dead_th2 }}</p></div>
+      </div>
+    </section>
+    <div style="container-type: inline-size;">
+      <div ref="{{ deadRef }}" class="pl-panel pl-story" role="img" aria-label="{{ t.dead_alt }}">
+        <div class="pl-phone-box" data-phone aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <section class="pl-sec">
+      <h2>{{ t.atm_label }}</h2>
+      <div class="pl-sec-body">
+        <h3>{{ t.atm_heading }}</h3>
+        <div class="pl-text"><p>{{ t.atm_th1 }}</p><p>{{ t.atm_th2 }}</p></div>
+      </div>
+    </section>
+    <div style="container-type: inline-size;">
+      <div ref="{{ atmRef }}" class="pl-panel pl-story" role="img" aria-label="{{ t.atm_alt }}">
+        <div class="pl-phone-box" data-phone aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <section class="pl-sec">
+      <h2>{{ t.cancel_label }}</h2>
+      <div class="pl-sec-body">
+        <h3>{{ t.cancel_heading }}</h3>
+        <div class="pl-text"><p>{{ t.cancel_th1 }}</p><p>{{ t.cancel_th2 }}</p></div>
+      </div>
+    </section>
+    <div style="container-type: inline-size;">
+      <div ref="{{ cancelRef }}" class="pl-panel pl-story" role="img" aria-label="{{ t.cancel_alt }}">
+        <div class="pl-phone-box" data-phone aria-hidden="true"></div>
+      </div>
+    </div>
+    <section class="pl-sec">
+      <h2>{{ t.edge_label }}</h2>
+      <div class="pl-sec-body">
+        <h3>{{ t.edge_heading }}</h3>
+        <div class="pl-text"><p>{{ t.edge_th1 }}</p><p>{{ t.edge_th2 }}</p><p>{{ t.edge_th3 }}</p></div>
+      </div>
+    </section>
+    <div style="container-type: inline-size;">
+      <div class="pl-panel pl-story pl-dual" role="img" aria-label="{{ t.edge_alt }}">
+        <div ref="{{ limitRef }}" class="pl-dual-item"><div class="pl-phone-box" data-phone aria-hidden="true"></div></div>
+        <div ref="{{ failRef }}" class="pl-dual-item"><div class="pl-phone-box" data-phone aria-hidden="true"></div></div>
+      </div>
+    </div>
+    <section class="pl-sec">
+      <h2>{{ t.cash_label }}</h2>
+      <div class="pl-sec-body">
+        <h3>{{ t.cash_heading }}</h3>
+        <div class="pl-text"><p>{{ t.cash_th1 }}</p></div>
+      </div>
+    </section>
+    <div style="container-type: inline-size;">
+      <div ref="{{ cashRef }}" class="pl-panel pl-story" role="img" aria-label="{{ t.cash_alt }}">
+        <div class="pl-atm-box" data-phone aria-hidden="true"></div>
+      </div>
+    </div>
+    <section class="pl-sec">
+      <h2>{{ t.post_label }}</h2>
+      <div class="pl-sec-body">
+        <h3>{{ t.post_heading }}</h3>
+        <div class="pl-text"><p>{{ t.post_th1 }}</p></div>
+      </div>
+    </section>
+    <div style="container-type: inline-size;">
+      <div ref="{{ postRef }}" class="pl-panel pl-story" role="img" aria-label="{{ t.post_alt }}">
+        <div class="pl-phone-box" data-phone aria-hidden="true"></div>
+      </div>
+    </div>
+    <section class="pl-sec">
+      <h2>{{ t.next_label }}</h2>
+      <div class="pl-sec-body">
+        <h3>{{ t.next_heading }}</h3>
+        <div class="pl-text"><p>{{ t.next_th1 }}</p></div>
+        <div>
+          <div class="pl-row"><h4>{{ t.next_row1_title }}</h4><div class="pl-text"><p>{{ t.next_row1_text }}</p></div></div>
+          <div class="pl-row"><h4>{{ t.next_row2_title }}</h4><div class="pl-text"><p>{{ t.next_row2_text }}</p></div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section aria-labelledby="more" style="display: flex; flex-direction: column; gap: var(--s-more-gap); margin-top: var(--s-more);">
+    <h2 id="more" style="max-width: 900px; font-weight: 400; font-size: var(--t-heading); line-height: 1.2; color: rgb(39,32,40); text-wrap: balance; text-box: trim-both cap alphabetic;">{{ t.explore_heading }}</h2>
+    <ul class="more-grid">
+      <li>
+        <a href="{{ wecoopHref }}" class="more-card">
+          <div class="more-media" data-cursor="{{ t.cursor_open }}"><video src="media/1.mp4#t=0.1" muted="{{ true }}" playsInline="{{ true }}" preload="metadata" aria-hidden="true" tabindex="-1" disablePictureInPicture="{{ true }}"></video></div>
+          <h3 class="more-title">{{ t.more_wecoop_title }}</h3>
+        </a>
+      </li>
+      <li>
+        <a href="{{ predictionHref }}" class="more-card">
+          <div class="more-media" data-cursor="{{ t.cursor_open_nda }}"><img src="assets/case-banking.webp" alt="{{ t.more_banking_alt }}" loading="lazy" decoding="async" width="1800" height="1350"></div>
+          <div class="more-text">
+            <h3 class="more-title">{{ t.more_banking_title }}</h3>
+            <span class="more-tag">NDA</span>
+          </div>
+        </a>
+      </li>
+    </ul>
+  </section>
+
+  <footer style="margin-top: var(--s-footer); display: flex; justify-content: space-between; align-items: center; gap: 12px; font-weight: 400; font-size: var(--t-label); line-height: 1.25; color: rgb(0,0,0);">
+    <a href="{{ privacyHref }}" style="color: rgb(157,157,157); text-box: trim-both cap alphabetic;">{{ t.privacy_link }}</a>
+    <nav aria-label="{{ t.contacts_label }}" style="display: flex; align-items: center; gap: 8px;">
+      <a href="https://tlgg.ru/asiyagai" target="_blank" rel="noopener noreferrer" style="text-box: trim-both cap alphabetic;">{{ t.telegram }}</a>
+      <span aria-hidden="true" style="color: #9D9D9D; text-box: trim-both cap alphabetic;">·</span>
+      <a href="mailto:aa.gaifullina@gmail.com" style="text-box: trim-both cap alphabetic;">{{ t.mail }}</a>
+    </nav>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const setupReveal = () => {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return null;
+  const els = Array.from(document.querySelectorAll('main > section, main > div > section, main > div:has(> img, > div > img, > div > video, > .pl-panel), section[aria-labelledby="more"]'));
+  const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (e.isIntersecting) { e.target.setAttribute('data-reveal', 'in'); io.unobserve(e.target); }
+  }), { rootMargin: '0px 0px -8% 0px', threshold: 0.01 });
+  els.forEach((el) => {
+    if (el.getBoundingClientRect().top < window.innerHeight) return;
+    el.setAttribute('data-reveal', 'off');
+    io.observe(el);
+  });
+  return io;
+};
+// Desktop only: media blocks shrink slightly (to 95%) as they move past the top of the viewport.
+// Transform-only, so layout never changes; the scale sits on the block's inner element while
+// scroll reveal keeps animating the container, so the two never fight over `transform`.
+const setupScrollScale = () => {
+  const mq = window.matchMedia('(min-width: 1024px) and (prefers-reduced-motion: no-preference)');
+  const blocks = Array.from(document.querySelectorAll('main > div[style*="container-type"]'))
+    .map((box) => ({ box, el: box.firstElementChild })).filter((b) => b.el);
+  const MIN = 0.95;
+  let raf = 0, on = false;
+  const update = () => {
+    raf = 0;
+    const start = window.innerHeight * 0.2;
+    const scales = blocks.map(({ box }) => {
+      const r = box.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, (start - r.top) / (r.height * 0.8)));
+      return 1 - (1 - MIN) * p * p * (3 - 2 * p);
+    });
+    blocks.forEach(({ el }, i) => { el.style.transform = scales[i] < 0.9999 ? `scale(${scales[i].toFixed(4)})` : ''; });
+  };
+  const onScroll = () => { if (on && !raf) raf = requestAnimationFrame(update); };
+  const sync = () => {
+    on = mq.matches;
+    blocks.forEach(({ el }) => {
+      el.style.transformOrigin = on ? '50% 0' : '';
+      el.style.willChange = on ? 'transform' : '';
+      if (!on) el.style.transform = '';
+    });
+    if (on) update();
+  };
+  sync();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  if (mq.addEventListener) mq.addEventListener('change', sync); else mq.addListener(sync);
+  return () => {
+    if (raf) cancelAnimationFrame(raf);
+    window.removeEventListener('scroll', onScroll);
+    window.removeEventListener('resize', onScroll);
+    if (mq.removeEventListener) mq.removeEventListener('change', sync); else mq.removeListener(sync);
+    on = false; blocks.forEach(({ el }) => { el.style.transform = ''; el.style.transformOrigin = ''; el.style.willChange = ''; });
+  };
+};
+// Analytics (PostHog is initialised in <head>). Fire-and-forget: a blocked or failed PostHog
+// must never affect the page.
+const track = (event, props) => {
+  try { if (window.posthog && typeof window.posthog.capture === 'function') window.posthog.capture(event, props); } catch (e) {}
+};
+// Scroll depth: 25/50/75/100% of the page, each sent once per page view. Checked at most once per
+// frame (requestAnimationFrame), and the listener is removed once every threshold has been sent.
+const trackScrollDepth = (caseName) => {
+  const marks = [25, 50, 75, 100], sent = new Set();
+  let raf = 0;
+  const check = () => {
+    raf = 0;
+    const doc = document.documentElement;
+    const seen = window.scrollY + window.innerHeight;
+    const depth = seen >= doc.scrollHeight - 2 ? 100 : (seen / doc.scrollHeight) * 100;
+    marks.forEach((m) => {
+      if (depth >= m && !sent.has(m)) { sent.add(m); track('scroll_depth_reached', { case_name: caseName, depth: m }); }
+    });
+    if (sent.size === marks.length) stop();
+  };
+  const onScroll = () => { if (!raf) raf = requestAnimationFrame(check); };
+  const stop = () => {
+    if (raf) cancelAnimationFrame(raf);
+    window.removeEventListener('scroll', onScroll);
+    window.removeEventListener('resize', onScroll);
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  onScroll(); // a page shorter than the screen already counts as seen
+  return stop;
+};
+// Explicit per-page case id for analytics.
+const CASE_NAME = 'plata';
+const PAGE = CASE_NAME;
+// Texts live in i18n/site-texts.js and i18n/case-texts.js (EN + RU); the language comes from lang.js.
+const pageText = (lang) => (window.siteLang ? window.siteLang.texts(PAGE, lang) : {});
+const setTitle = (t) => { if (window.siteLang) window.siteLang.title(t.page_title); };
+class Component extends DCLogic {
+  state = { lang: window.siteLang ? window.siteLang.get() : 'en' };
+  flowRef = React.createRef();
+  showRef = React.createRef();
+  entryRef = React.createRef();
+  amountRef = React.createRef();
+  qrRef = React.createRef();
+  shareRef = React.createRef();
+  deadRef = React.createRef();
+  atmRef = React.createRef();
+  cancelRef = React.createRef();
+  cashRef = React.createRef();
+  postRef = React.createRef();
+  limitRef = React.createRef();
+  failRef = React.createRef();
+  onLang = (e) => { this.setState({ lang: e.detail.lang }); setTitle(pageText(e.detail.lang)); };
+  componentDidMount() {
+    window.addEventListener('site-langchange', this.onLang);
+    setTitle(pageText(this.state.lang));
+    track('portfolio_case_opened', { case_name: CASE_NAME, page_path: window.location.pathname });
+    this.stopDepth = trackScrollDepth(CASE_NAME);
+    this.rio = setupReveal(); this.unscale = setupScrollScale();
+    // interactive parts (plata.js): zoomable user flow and the two animated phone stories
+    const P = window.PlataCase;
+    this.unmount = [];
+    if (P) {
+      if (this.flowRef.current) this.unmount.push(P.mountFlow(this.flowRef.current));
+      if (this.showRef.current) this.unmount.push(P.mountShowcase(this.showRef.current));
+      if (this.entryRef.current) this.unmount.push(P.mountStory(this.entryRef.current, 'entry'));
+      if (this.amountRef.current) this.unmount.push(P.mountStory(this.amountRef.current, 'amount'));
+      if (this.qrRef.current) this.unmount.push(P.mountStory(this.qrRef.current, 'qr'));
+      if (this.shareRef.current) this.unmount.push(P.mountStory(this.shareRef.current, 'share'));
+      if (this.deadRef.current) this.unmount.push(P.mountStory(this.deadRef.current, 'dead'));
+      if (this.atmRef.current) this.unmount.push(P.mountStory(this.atmRef.current, 'atm'));
+      if (this.cancelRef.current) this.unmount.push(P.mountStory(this.cancelRef.current, 'cancel'));
+      if (this.cashRef.current) this.unmount.push(P.mountStory(this.cashRef.current, 'cash'));
+      if (this.postRef.current) this.unmount.push(P.mountStory(this.postRef.current, 'post'));
+      if (this.limitRef.current) this.unmount.push(P.mountStory(this.limitRef.current, 'limit'));
+      if (this.failRef.current) this.unmount.push(P.mountStory(this.failRef.current, 'fail'));
+    }
+  }
+  componentWillUnmount() {
+    window.removeEventListener('site-langchange', this.onLang); if (this.stopDepth) this.stopDepth(); if (this.rio) this.rio.disconnect(); if (this.unscale) this.unscale();
+    (this.unmount || []).forEach((f) => { try { f(); } catch (e) {} });
+  }
+  renderVals() {
+    const isFile = typeof location !== 'undefined' && /\.dc\.html$/i.test(location.pathname);
+    return { t: pageText(this.state.lang), flowRef: this.flowRef, showRef: this.showRef, entryRef: this.entryRef, amountRef: this.amountRef, qrRef: this.qrRef, shareRef: this.shareRef, deadRef: this.deadRef, atmRef: this.atmRef, cancelRef: this.cancelRef, cashRef: this.cashRef, postRef: this.postRef, limitRef: this.limitRef, failRef: this.failRef, homeHref: isFile ? 'Portfolio.dc.html' : '/', privacyHref: isFile ? 'Privacy.dc.html' : '/privacy', wecoopHref: isFile ? 'WeCoop.dc.html' : '/wecoop', predictionHref: isFile ? 'BankingMiniApp.dc.html' : '/banking-mini-app' };
+  }
+}
+</script>
+</body>
+</html>

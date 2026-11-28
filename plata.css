@@ -1,0 +1,68 @@
+/* Plata case: interactive user flow and animated phone stories. Shared tokens come from type.css. */
+
+/* ---------- section text (same rhythm as the other cases) ---------- */
+.pl-sec{display:flex;flex-wrap:wrap;gap:24px 25px}
+.pl-sec > h2{flex:885 1 0;min-width:min(100%,420px);font-weight:400;font-size:var(--t-label);line-height:1.333;text-box:trim-both cap alphabetic;color:rgb(157,157,157)}
+.pl-sec-body{flex:926 1 0;min-width:min(100%,440px);display:flex;flex-direction:column;gap:var(--s-section)}
+.pl-sec-body > h3{font-weight:400;font-size:var(--t-heading);line-height:1.2;color:rgb(39,32,40);text-wrap:balance;text-box:trim-both cap alphabetic}
+.pl-text{display:flex;flex-direction:column;gap:var(--s-para);font-weight:300;font-size:var(--t-body);line-height:1.4;letter-spacing:.01em;text-wrap:pretty}
+.pl-text > p:first-child{text-box-trim:trim-start;text-box-edge:cap alphabetic}
+.pl-text > p:last-child{text-box-trim:trim-end;text-box-edge:cap alphabetic}
+.pl-text > p:only-child{text-box:trim-both cap alphabetic}
+.pl-row{display:flex;flex-direction:column;gap:var(--s-sub);padding:var(--s-row) 0}
+.pl-row > h4{margin:0;font-weight:400;font-size:var(--t-body);line-height:1.4;letter-spacing:.01em;text-box:trim-both cap alphabetic}
+.pl-row-tag{color:rgb(157,157,157)}
+
+/* ---------- panels ---------- */
+.pl-panel{position:relative;border-radius:clamp(17.243px, calc(17.243px + (100vw - 375px) * 0.0017949), 20px);background:#F5F6F9;overflow:hidden}
+
+/* Media panels have the same height as the images in the other cases (see type.css / case pages) */
+.pl-flow,.pl-story{height:calc(100cqw * 0.54373 + 53.5px)}
+
+/* ---------- interactive user flow ---------- */
+.pl-flow{background:#131517;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;outline:none}
+.pl-flow.is-dragging{cursor:grabbing}
+.pl-flow:focus-visible{box-shadow:inset 0 0 0 2px rgb(205,188,39)}
+.pl-flow-canvas{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+.pl-flow-canvas img{display:block;width:1887px;height:2902.5px;max-width:none;pointer-events:none;-webkit-user-drag:none}
+.pl-flow-ui{position:absolute;right:16px;bottom:16px;display:flex;gap:8px;z-index:2}
+.pl-flow-btn{width:40px;height:40px;display:grid;place-items:center;border:0;border-radius:999px;background:rgba(255,255,255,.1);color:#fff;font:inherit;font-size:20px;line-height:1;cursor:pointer;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:background .2s ease}
+.pl-flow-btn:hover{background:rgba(255,255,255,.18)}
+.pl-flow-btn:focus-visible{outline:2px solid rgb(205,188,39);outline-offset:2px}
+.pl-flow-btn svg{width:18px;height:18px;display:block}
+.pl-flow-hint{position:absolute;left:16px;bottom:16px;z-index:2;padding:10px 14px;border-radius:999px;background:rgba(255,255,255,.1);color:rgba(255,255,255,.75);font-weight:300;font-size:14px;line-height:20px;pointer-events:none;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:opacity .4s ease}
+.pl-flow-hint.is-hidden{opacity:0}
+@media (max-width: 640px){.pl-flow-hint{display:none}}
+
+/* ---------- phone story: the phone sits centred in the panel ---------- */
+.pl-story{display:flex;align-items:center;justify-content:center}
+.pl-phone-box{position:relative;height:86%;aspect-ratio:462 / 978}
+.pl-phone{position:absolute;left:0;top:0;width:462px;height:978px;transform-origin:0 0;transform:scale(var(--ps, 1))}
+/* iPhone 18 Pro Max frame, as in the Figma mockup: grey edge, black bezel, screen */
+.pl-phone-ring{position:absolute;left:2.5px;top:2.5px;width:457px;height:973px;border-radius:67.5px;background:#414141}
+.pl-phone-bezel{position:absolute;left:7.5px;top:7.5px;width:447px;height:963px;border-radius:62px;background:#000}
+.pl-screen{position:absolute;left:11px;top:11px;width:440px;height:956px;border-radius:58px;overflow:hidden;background:#000;isolation:isolate;clip-path:inset(0 round 58px)}
+.pl-screen-edge{position:absolute;left:11px;top:11px;width:440px;height:956px;border-radius:58px;box-shadow:inset 0 0 0 3px #000;pointer-events:none;z-index:4}
+.pl-island{position:absolute;left:190px;top:23px;width:82px;height:37px;border-radius:44px;background:#000;z-index:5}
+.pl-stage{position:absolute;left:0;top:0;width:402px;height:874px;transform-origin:0 0;transform:scale(calc(440 / 402))}
+.pl-layer{position:absolute;left:0;top:0;width:402px;height:874px}
+.pl-layer > img,.pl-img{position:absolute;display:block;max-width:none;pointer-events:none;-webkit-user-drag:none;user-select:none}
+.pl-full{left:0;top:0;width:402px;height:874px}
+.pl-canvas{position:absolute;left:0;top:0;width:402px;height:874px;pointer-events:none}
+.pl-tap{position:absolute;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:999px;background:rgba(255,255,255,.55);box-shadow:0 0 0 1.5px rgba(39,32,40,.25),0 6px 18px rgba(0,0,0,.18);opacity:0;pointer-events:none;z-index:20}
+.pl-flash{background:#fff}
+.pl-dim{background:rgba(18,20,22,.3)}
+
+.pl-spin{animation:pl-spin .9s linear infinite}
+@keyframes pl-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){.pl-spin{animation:none}}
+.pl-atm-box{position:relative;height:86%;aspect-ratio:540 / 960}
+.pl-atm{position:absolute;left:0;top:0;width:540px;height:960px;transform-origin:0 0;transform:scale(var(--ps, 1));border-radius:34px;overflow:hidden;background:#000;clip-path:inset(0 round 34px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.pl-atm-stage{position:absolute;left:0;top:0;width:540px;height:960px}
+.pl-atm-beam{position:absolute;left:184px;top:724px;width:172px;height:2px;border-radius:2px;background:#FF5A1F;box-shadow:0 0 10px 2px rgba(255,90,31,.75),0 0 28px 6px rgba(255,90,31,.35);opacity:0;pointer-events:none}
+.pl-dual{gap:16%}
+.pl-dual-item{height:100%;display:flex;align-items:center;justify-content:center}
+.pl-fid{position:absolute;left:0;top:0;width:402px;height:247px;transform-origin:201px 50px;pointer-events:none}
+.pl-show{gap:2.2%}
+.pl-show .pl-phone-box{height:auto;width:20%}
+.pl-dual .pl-phone-box{height:72%}

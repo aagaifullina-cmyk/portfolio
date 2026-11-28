@@ -28,8 +28,8 @@
 <link rel="stylesheet" href="cursor.css?v=1">
 <script src="cursor.js?v=1" defer></script>
 <script src="lang.js?v=3"></script>
-<script src="i18n/site-texts.js?v=12"></script>
-<script src="i18n/case-texts.js?v=6"></script>
+<script src="i18n/site-texts.js?v=14"></script>
+<script src="i18n/case-texts.js?v=10"></script>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -207,7 +207,7 @@ video{display:block}
     <ul class="more-grid">
       <li>
         <a href="{{ predictionHref }}" class="more-card">
-          <div class="more-media" data-cursor="{{ t.cursor_open_nda }}"><img src="assets/case-banking.webp" alt="{{ t.more_banking_alt }}" loading="lazy" decoding="async" width="1800" height="1350"></div>
+          <div class="more-media" data-cursor="{{ t.cursor_open_nda }}"><img src="assets/case-banking.webp?v=2" alt="{{ t.more_banking_alt }}" loading="lazy" decoding="async" width="1800" height="1350"></div>
           <div class="more-text">
             <h3 class="more-title">{{ t.more_banking_title }}</h3>
             <span class="more-tag">NDA</span>
@@ -368,7 +368,7 @@ class Component extends DCLogic {
   }
   renderVals() {
     const isFile = typeof location !== 'undefined' && /\.dc\.html$/i.test(location.pathname);
-    return { t: pageText(this.state.lang), homeHref: isFile ? 'Portfolio.dc.html' : '/', privacyHref: isFile ? 'Privacy.dc.html' : '/privacy', predictionHref: isFile ? 'PredictionMiniApp.dc.html' : '/prediction-mini-app', promoHref: isFile ? 'TBankPromo.dc.html' : '/t-bank-promo' };
+    return { t: pageText(this.state.lang), homeHref: isFile ? 'Portfolio.dc.html' : '/', privacyHref: isFile ? 'Privacy.dc.html' : '/privacy', predictionHref: isFile ? 'BankingMiniApp.dc.html' : '/banking-mini-app', promoHref: isFile ? 'TBankPromo.dc.html' : '/t-bank-promo' };
   }
 }
 </script>
