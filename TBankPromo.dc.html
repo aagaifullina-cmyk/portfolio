@@ -28,8 +28,10 @@
 <link rel="stylesheet" href="cursor.css?v=1">
 <script src="cursor.js?v=1" defer></script>
 <script src="lang.js?v=3"></script>
-<script src="i18n/site-texts.js?v=14"></script>
-<script src="i18n/case-texts.js?v=10"></script>
+<script src="i18n/site-texts.js?v=16"></script>
+<script src="i18n/case-texts.js?v=18"></script>
+<link rel="stylesheet" href="stekovka.css?v=3">
+<script src="stekovka.js?v=3"></script>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -75,6 +77,7 @@ video{display:block}
         <ul aria-label="{{ t.tags_label }}" style="display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 8px; font-weight: 300; font-size: var(--t-body); line-height: 1.1667; color: rgb(157,157,157); white-space: nowrap;">
           <li style="text-box: trim-both cap alphabetic;">Fintech</li>
           <li style="text-box: trim-both cap alphabetic;">Web</li>
+          <li style="text-box: trim-both cap alphabetic;">NDA</li>
         </ul>
       </div>
     </div>
@@ -82,15 +85,82 @@ video{display:block}
 
   <main style="display: flex; flex-direction: column; gap: var(--s-block); margin-top: var(--s-hero);">
     <div style="container-type: inline-size;">
-      <div style="height: var(--cover-h, calc(100cqw * 720 / 1376)); overflow: hidden; border-radius: clamp(17.243px, calc(17.243px + (100vw - 375px) * 0.0017949), 20px); background: rgb(243,242,243);">
-        <video data-src="media/stekovka.mp4" aria-label="{{ t.hero_label }}" autoPlay="{{ true }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" preload="none" disablePictureInPicture="{{ true }}" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 0;"></video>
-      </div>
+      <img src="assets/stekovka-cover.webp" alt="{{ t.hero_alt }}" fetchpriority="high" decoding="async" width="2752" height="2064" style="display: block; width: 100%; height: var(--cover-h, calc(100cqw * 720 / 1376)); object-fit: cover; object-position: 50% 50%; border-radius: clamp(17.243px, calc(17.243px + (100vw - 375px) * 0.0017949), 20px); background: rgb(243,242,243);">
     </div>
     <section style="display: flex; flex-wrap: wrap; gap: 24px 25px;">
       <h2 style="flex: 885 1 0; min-width: min(100%, 420px); font-weight: 400; font-size: var(--t-label); line-height: 1.333; text-box: trim-both cap alphabetic; color: rgb(157,157,157);">{{ t.context_label }}</h2>
       <div style="flex: 926 1 0; min-width: min(100%, 440px); display: flex; flex-direction: column; gap: var(--s-section);">
+        <h3 style="font-weight: 400; font-size: var(--t-heading); line-height: 1.2; color: rgb(39,32,40); text-wrap: balance; text-box: trim-both cap alphabetic;">{{ t.context_heading }}</h3>
         <div class="cs-text" style="display: flex; flex-direction: column; gap: var(--s-para); font-weight: 300; font-size: var(--t-body); line-height: 1.4; letter-spacing: 0.01em; text-wrap: pretty;">
           <p>{{ t.context_text1 }}</p>
+          <p>{{ t.context_text2 }}</p>
+          <p>{{ t.context_text3 }}</p>
+        </div>
+        <div>
+          <div style="display: flex; flex-direction: column; gap: var(--s-sub); padding: var(--s-row) 0;">
+            <h4 style="margin: 0; font-weight: 400; font-size: var(--t-body); line-height: 1.4; letter-spacing: 0.01em; text-box: trim-both cap alphabetic;">{{ t.context_row1_title }}</h4>
+            <div class="cs-text" style="display: flex; flex-direction: column; gap: var(--s-para); font-weight: 300; font-size: var(--t-body); line-height: 1.4; letter-spacing: 0.01em; text-wrap: pretty;"><p>{{ t.context_row1_text }}</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div ref="{{ connectRef }}" class="stk-scroll stk-scroll--connect">
+      <div class="stk-panel" role="img" aria-label="{{ t.connect_alt }}"></div>
+      <div class="stk-spacer" aria-hidden="true"></div>
+    </div>
+    <section style="display: flex; flex-wrap: wrap; gap: 24px 25px;">
+      <h2 style="flex: 885 1 0; min-width: min(100%, 420px); font-weight: 400; font-size: var(--t-label); line-height: 1.333; text-box: trim-both cap alphabetic; color: rgb(157,157,157);">{{ t.first_label }}</h2>
+      <div style="flex: 926 1 0; min-width: min(100%, 440px); display: flex; flex-direction: column; gap: var(--s-section);">
+        <div class="cs-text" style="display: flex; flex-direction: column; gap: var(--s-para); font-weight: 300; font-size: var(--t-body); line-height: 1.4; letter-spacing: 0.01em; text-wrap: pretty;">
+          <p>{{ t.first_text }}</p>
+        </div>
+      </div>
+    </section>
+    <div ref="{{ buildingsRef }}" class="stk-scroll stk-scroll--buildings">
+      <div class="stk-panel" role="img" aria-label="{{ t.buildings_alt }}"></div>
+      <div class="stk-spacer" aria-hidden="true"></div>
+    </div>
+    <section style="display: flex; flex-wrap: wrap; gap: 24px 25px;">
+      <h2 style="flex: 885 1 0; min-width: min(100%, 420px); font-weight: 400; font-size: var(--t-label); line-height: 1.333; text-box: trim-both cap alphabetic; color: rgb(157,157,157);">{{ t.cities_label }}</h2>
+      <div style="flex: 926 1 0; min-width: min(100%, 440px); display: flex; flex-direction: column; gap: var(--s-section);">
+        <div class="cs-text" style="display: flex; flex-direction: column; gap: var(--s-para); font-weight: 300; font-size: var(--t-body); line-height: 1.4; letter-spacing: 0.01em; text-wrap: pretty;">
+          <p>{{ t.cities_text }}</p>
+        </div>
+      </div>
+    </section>
+    <div style="container-type: inline-size;">
+      <div class="stk-panel stk-static"><img src="assets/stekovka-win-store.webp" alt="{{ t.store_alt }}" loading="lazy" decoding="async" width="3164" height="2000"></div>
+    </div>
+    <section style="display: flex; flex-wrap: wrap; gap: 24px 25px;">
+      <h2 style="flex: 885 1 0; min-width: min(100%, 420px); font-weight: 400; font-size: var(--t-label); line-height: 1.333; text-box: trim-both cap alphabetic; color: rgb(157,157,157);">{{ t.levels_label }}</h2>
+      <div style="flex: 926 1 0; min-width: min(100%, 440px); display: flex; flex-direction: column; gap: var(--s-section);">
+        <div class="cs-text" style="display: flex; flex-direction: column; gap: var(--s-para); font-weight: 300; font-size: var(--t-body); line-height: 1.4; letter-spacing: 0.01em; text-wrap: pretty;">
+          <p>{{ t.levels_text }}</p>
+        </div>
+      </div>
+    </section>
+    <div style="container-type: inline-size;">
+      <div class="stk-panel stk-static"><img src="assets/stekovka-win-participate.webp" alt="{{ t.participate_alt }}" loading="lazy" decoding="async" width="3164" height="2000"></div>
+    </div>
+    <div style="container-type: inline-size;">
+      <div class="stk-panel stk-static stk-static--404"><img src="assets/stekovka-win-404.webp" alt="{{ t.notfound_alt }}" loading="lazy" decoding="async" width="3164" height="2000"></div>
+    </div>
+    <section style="display: flex; flex-wrap: wrap; gap: 24px 25px;">
+      <h2 style="flex: 885 1 0; min-width: min(100%, 420px); font-weight: 400; font-size: var(--t-label); line-height: 1.333; text-box: trim-both cap alphabetic; color: rgb(157,157,157);">{{ t.edge_label }}</h2>
+      <div style="flex: 926 1 0; min-width: min(100%, 440px); display: flex; flex-direction: column; gap: var(--s-section);">
+        <div class="cs-text" style="display: flex; flex-direction: column; gap: var(--s-para); font-weight: 300; font-size: var(--t-body); line-height: 1.4; letter-spacing: 0.01em; text-wrap: pretty;">
+          <p>{{ t.edge_text }}</p>
+        </div>
+      </div>
+    </section>
+    <div style="container-type: inline-size;">
+      <img src="assets/stekovka-phones.webp" alt="{{ t.phones_alt }}" loading="lazy" decoding="async" width="2752" height="1577" style="display: block; width: 100%; height: auto; border-radius: clamp(17.243px, calc(17.243px + (100vw - 375px) * 0.0017949), 20px); background: rgb(243,242,243);">
+    </div>
+    <section style="display: flex; flex-wrap: wrap; gap: 24px 25px;">
+      <h2 style="flex: 885 1 0; min-width: min(100%, 420px); font-weight: 400; font-size: var(--t-label); line-height: 1.333; text-box: trim-both cap alphabetic; color: rgb(157,157,157);">{{ t.adapt_label }}</h2>
+      <div style="flex: 926 1 0; min-width: min(100%, 440px); display: flex; flex-direction: column; gap: var(--s-section);">
+        <div class="cs-text" style="display: flex; flex-direction: column; gap: var(--s-para); font-weight: 300; font-size: var(--t-body); line-height: 1.4; letter-spacing: 0.01em; text-wrap: pretty;">
+          <p>{{ t.adapt_text }}</p>
         </div>
       </div>
     </section>
@@ -100,18 +170,15 @@ video{display:block}
     <h2 id="more" style="max-width: 900px; font-weight: 400; font-size: var(--t-heading); line-height: 1.2; color: rgb(39,32,40); text-wrap: balance; text-box: trim-both cap alphabetic;">{{ t.explore_heading }}</h2>
     <ul class="more-grid">
       <li>
-        <a href="{{ wecoopHref }}" class="more-card">
-          <div class="more-media" data-cursor="{{ t.cursor_open }}"><video src="media/1.mp4#t=0.1" muted="{{ true }}" playsInline="{{ true }}" preload="metadata" aria-hidden="true" tabindex="-1" disablePictureInPicture="{{ true }}"></video></div>
-          <h3 class="more-title">{{ t.more_wecoop_title }}</h3>
+        <a href="{{ plataHref }}" class="more-card">
+          <div class="more-media" data-cursor="{{ t.cursor_open }}"><img src="assets/plata-cover-m-poster.webp" alt="{{ t.more_plata_alt }}" loading="lazy" decoding="async" width="1028" height="720"><img src="assets/logo-plata.webp" alt="" aria-hidden="true" style="position: absolute; right: 3%; bottom: 3.6%; left: auto; top: auto; width: 10%; height: auto; inset: auto 3% 3.6% auto; object-fit: contain; z-index: 2;"></div>
+          <h3 class="more-title">{{ t.more_plata_title }}</h3>
         </a>
       </li>
       <li>
-        <a href="{{ predictionHref }}" class="more-card">
-          <div class="more-media" data-cursor="{{ t.cursor_open_nda }}"><img src="assets/case-banking.webp?v=2" alt="{{ t.more_banking_alt }}" loading="lazy" decoding="async" width="1800" height="1350"></div>
-          <div class="more-text">
-            <h3 class="more-title">{{ t.more_banking_title }}</h3>
-            <span class="more-tag">NDA</span>
-          </div>
+        <a href="{{ wecoopHref }}" class="more-card">
+          <div class="more-media" data-cursor="{{ t.cursor_open }}"><video src="media/1.mp4#t=0.1" muted="{{ true }}" playsInline="{{ true }}" preload="metadata" aria-hidden="true" tabindex="-1" disablePictureInPicture="{{ true }}"></video></div>
+          <h3 class="more-title">{{ t.more_wecoop_title }}</h3>
         </a>
       </li>
     </ul>
@@ -221,41 +288,30 @@ const pageText = (lang) => (window.siteLang ? window.siteLang.texts(PAGE, lang) 
 const setTitle = (t) => { if (window.siteLang) window.siteLang.title(t.page_title); };
 class Component extends DCLogic {
   state = { lang: window.siteLang ? window.siteLang.get() : 'en' };
+  connectRef = React.createRef();
+  buildingsRef = React.createRef();
   onLang = (e) => { this.setState({ lang: e.detail.lang }); setTitle(pageText(e.detail.lang)); };
   componentDidMount() {
     window.addEventListener('site-langchange', this.onLang);
     setTitle(pageText(this.state.lang));
     track('portfolio_case_opened', { case_name: CASE_NAME, page_path: window.location.pathname });
     this.stopDepth = trackScrollDepth(CASE_NAME);
-    this.rio = setupReveal(); this.unscale = setupScrollScale();
-    // The hero video (as on the WeCoop page): muted, inline, looped; loaded and played while near the screen
-    this.rm = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const play = (v) => { if (!this.rm.matches) { const pr = v.play(); if (pr && pr.catch) pr.catch(() => {}); } };
-    const load = (v) => {
-      if (v.dataset.loaded) return;
-      v.dataset.loaded = '1';
-      v.muted = true; v.defaultMuted = true; v.playsInline = true; v.loop = true; v.controls = false;
-      v.setAttribute('muted', ''); v.setAttribute('loop', ''); v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', '');
-      v.addEventListener('ended', () => { v.currentTime = 0; play(v); });
-      v.preload = this.rm.matches ? 'metadata' : 'auto';
-      v.src = v.dataset.src;
-    };
-    const vids = Array.from(document.querySelectorAll('video[data-src]'));
-    if ('IntersectionObserver' in window) {
-      this.vio = new IntersectionObserver((entries) => entries.forEach((e) => {
-        if (e.isIntersecting) { load(e.target); play(e.target); } else if (!e.target.paused) e.target.pause();
-      }), { rootMargin: '400px 0px' });
-      vids.forEach((v) => this.vio.observe(v));
-    } else vids.forEach((v) => { load(v); play(v); });
-    this.onMotion = () => vids.forEach((v) => { if (this.rm.matches) v.pause(); else play(v); });
-    this.rm.addEventListener && this.rm.addEventListener('change', this.onMotion);
+    this.rio = setupReveal(); this.unscale = null; // scroll scale off site-wide (to restore: this.unscale = setupScrollScale();)
+    // scroll-driven browser windows (stekovka.js)
+    const S = window.StekovkaCase;
+    this.unmount = [];
+    if (S) {
+      if (this.connectRef.current) this.unmount.push(S.mountConnect(this.connectRef.current));
+      if (this.buildingsRef.current) this.unmount.push(S.mountBuildings(this.buildingsRef.current));
+    }
   }
   componentWillUnmount() {
     window.removeEventListener('site-langchange', this.onLang); if (this.stopDepth) this.stopDepth(); if (this.rio) this.rio.disconnect(); if (this.unscale) this.unscale();
-    if (this.vio) this.vio.disconnect(); if (this.rm && this.rm.removeEventListener) this.rm.removeEventListener('change', this.onMotion); }
+    (this.unmount || []).forEach((f) => { try { f(); } catch (e) {} });
+  }
   renderVals() {
     const isFile = typeof location !== 'undefined' && /\.dc\.html$/i.test(location.pathname);
-    return { t: pageText(this.state.lang), homeHref: isFile ? 'Portfolio.dc.html' : '/', privacyHref: isFile ? 'Privacy.dc.html' : '/privacy', wecoopHref: isFile ? 'WeCoop.dc.html' : '/wecoop', predictionHref: isFile ? 'BankingMiniApp.dc.html' : '/banking-mini-app' };
+    return { t: pageText(this.state.lang), connectRef: this.connectRef, buildingsRef: this.buildingsRef, plataHref: isFile ? 'Plata.dc.html' : '/plata', homeHref: isFile ? 'Portfolio.dc.html' : '/', privacyHref: isFile ? 'Privacy.dc.html' : '/privacy', wecoopHref: isFile ? 'WeCoop.dc.html' : '/wecoop', predictionHref: isFile ? 'BankingMiniApp.dc.html' : '/banking-mini-app' };
   }
 }
 </script>

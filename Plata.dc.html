@@ -28,8 +28,8 @@
 <link rel="stylesheet" href="cursor.css?v=1">
 <script src="cursor.js?v=1" defer></script>
 <script src="lang.js?v=3"></script>
-<script src="i18n/site-texts.js?v=13"></script>
-<script src="i18n/case-texts.js?v=8"></script>
+<script src="i18n/site-texts.js?v=14"></script>
+<script src="i18n/case-texts.js?v=13"></script>
 <link rel="stylesheet" href="plata.css?v=15">
 <script src="plata.js?v=15"></script>
 <script src="./support.js"></script>
@@ -172,7 +172,7 @@ video{display:block}
       <h2>{{ t.amount_label }}</h2>
       <div class="pl-sec-body">
         <h3>{{ t.amount_heading }}</h3>
-        <div class="pl-text"><p>{{ t.amount_th1 }}</p><p>{{ t.amount_th2 }}</p><p>{{ t.amount_th3 }}</p></div>
+        <div class="pl-text"><p>{{ t.amount_th1 }}</p><p>{{ t.amount_th2 }}</p></div>
       </div>
     </section>
     <div style="container-type: inline-size;">
@@ -185,7 +185,7 @@ video{display:block}
       <h2>{{ t.qr_label }}</h2>
       <div class="pl-sec-body">
         <h3>{{ t.qr_heading }}</h3>
-        <div class="pl-text"><p>{{ t.qr_th1 }}</p><p>{{ t.qr_th2 }} {{ t.qr_th3 }}</p></div>
+        <div class="pl-text"><p>{{ t.qr_th2 }} {{ t.qr_auth1 }}</p><p>{{ t.qr_auth2 }}</p><p>{{ t.qr_th1 }}</p><p>{{ t.qr_th3 }}</p></div>
       </div>
     </section>
     <div style="container-type: inline-size;">
@@ -299,18 +299,18 @@ video{display:block}
     <h2 id="more" style="max-width: 900px; font-weight: 400; font-size: var(--t-heading); line-height: 1.2; color: rgb(39,32,40); text-wrap: balance; text-box: trim-both cap alphabetic;">{{ t.explore_heading }}</h2>
     <ul class="more-grid">
       <li>
-        <a href="{{ wecoopHref }}" class="more-card">
-          <div class="more-media" data-cursor="{{ t.cursor_open }}"><video src="media/1.mp4#t=0.1" muted="{{ true }}" playsInline="{{ true }}" preload="metadata" aria-hidden="true" tabindex="-1" disablePictureInPicture="{{ true }}"></video></div>
-          <h3 class="more-title">{{ t.more_wecoop_title }}</h3>
-        </a>
-      </li>
-      <li>
         <a href="{{ predictionHref }}" class="more-card">
-          <div class="more-media" data-cursor="{{ t.cursor_open_nda }}"><img src="assets/case-banking.webp" alt="{{ t.more_banking_alt }}" loading="lazy" decoding="async" width="1800" height="1350"></div>
+          <div class="more-media" data-cursor="{{ t.cursor_open_nda }}"><img src="assets/banking-more.webp" alt="{{ t.more_banking_alt }}" loading="lazy" decoding="async" width="1200" height="800"><img src="assets/logo-alfa.svg" alt="" aria-hidden="true" style="position: absolute; right: 3%; bottom: 3.6%; left: auto; top: auto; width: 5%; height: auto; inset: auto 3% 3.6% auto; object-fit: contain; z-index: 2;"></div>
           <div class="more-text">
             <h3 class="more-title">{{ t.more_banking_title }}</h3>
             <span class="more-tag">NDA</span>
           </div>
+        </a>
+      </li>
+      <li>
+        <a href="{{ promoHref }}" class="more-card">
+          <div class="more-media" data-cursor="{{ t.cursor_open }}"><img src="assets/stekovka-cover-m-poster.webp" alt="{{ t.more_promo_alt }}" loading="lazy" decoding="async" width="1028" height="720"><img src="assets/logo-tbank.svg" alt="" aria-hidden="true" style="position: absolute; right: 3%; bottom: 3.6%; left: auto; top: auto; width: 4%; height: auto; inset: auto 3% 3.6% auto; object-fit: contain; z-index: 2;"></div>
+          <h3 class="more-title">{{ t.more_promo_title }}</h3>
         </a>
       </li>
     </ul>
@@ -439,7 +439,7 @@ class Component extends DCLogic {
     setTitle(pageText(this.state.lang));
     track('portfolio_case_opened', { case_name: CASE_NAME, page_path: window.location.pathname });
     this.stopDepth = trackScrollDepth(CASE_NAME);
-    this.rio = setupReveal(); this.unscale = setupScrollScale();
+    this.rio = setupReveal(); this.unscale = null; // scroll scale off site-wide (to restore: this.unscale = setupScrollScale();)
     // interactive parts (plata.js): zoomable user flow and the two animated phone stories
     const P = window.PlataCase;
     this.unmount = [];
@@ -465,7 +465,7 @@ class Component extends DCLogic {
   }
   renderVals() {
     const isFile = typeof location !== 'undefined' && /\.dc\.html$/i.test(location.pathname);
-    return { t: pageText(this.state.lang), flowRef: this.flowRef, showRef: this.showRef, entryRef: this.entryRef, amountRef: this.amountRef, qrRef: this.qrRef, shareRef: this.shareRef, deadRef: this.deadRef, atmRef: this.atmRef, cancelRef: this.cancelRef, cashRef: this.cashRef, postRef: this.postRef, limitRef: this.limitRef, failRef: this.failRef, homeHref: isFile ? 'Portfolio.dc.html' : '/', privacyHref: isFile ? 'Privacy.dc.html' : '/privacy', wecoopHref: isFile ? 'WeCoop.dc.html' : '/wecoop', predictionHref: isFile ? 'BankingMiniApp.dc.html' : '/banking-mini-app' };
+    return { t: pageText(this.state.lang), flowRef: this.flowRef, showRef: this.showRef, entryRef: this.entryRef, amountRef: this.amountRef, qrRef: this.qrRef, shareRef: this.shareRef, deadRef: this.deadRef, atmRef: this.atmRef, cancelRef: this.cancelRef, cashRef: this.cashRef, postRef: this.postRef, limitRef: this.limitRef, failRef: this.failRef, promoHref: isFile ? 'TBankPromo.dc.html' : '/t-bank-promo', homeHref: isFile ? 'Portfolio.dc.html' : '/', privacyHref: isFile ? 'Privacy.dc.html' : '/privacy', wecoopHref: isFile ? 'WeCoop.dc.html' : '/wecoop', predictionHref: isFile ? 'BankingMiniApp.dc.html' : '/banking-mini-app' };
   }
 }
 </script>

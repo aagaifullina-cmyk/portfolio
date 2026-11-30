@@ -12,7 +12,7 @@ Personal portfolio site of Asya Gaifullina, Product · UX/UI designer.
 | `PredictionMiniApp.dc.html` | Access screen for the NDA case: an allowed company name opens the Figma prototype |
 | `BankingMiniApp.dc.html` | Public anonymized version of the NDA case ("View public version") |
 | `WeCoop.dc.html` | Case study: WeCoop — pricing and proposal system for designers |
-| `TBankPromo.dc.html` | Case study: T-Bank event promo landing page (hero video `media/stekovka.mp4`) |
+| `TBankPromo.dc.html` | Case study: T-Bank event promo landing page (Stekovka): cover, scroll-driven browser windows (`stekovka.js`), site screens and phone mockups |
 | `Plata.dc.html` | Case study: Plata — QR cash withdrawal (zoomable user flow `plata.js`, animated phone stories) |
 | `Privacy.dc.html` | Privacy notice (linked from every footer; no analytics on this page) |
 

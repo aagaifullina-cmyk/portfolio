@@ -28,7 +28,7 @@
 <link rel="stylesheet" href="cursor.css?v=1">
 <script src="cursor.js?v=1" defer></script>
 <script src="lang.js?v=3"></script>
-<script src="i18n/site-texts.js?v=15"></script>
+<script src="i18n/site-texts.js?v=19"></script>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -102,15 +102,26 @@ a:focus-visible{outline:2px solid rgb(205,188,39);outline-offset:4px;border-radi
     <section aria-labelledby="row-title" style="flex: none; display: flex; flex-direction: column; gap: calc(40 * var(--u));">
       <h2 id="row-title" ref="{{ titleRef }}" class="home-section-title home-row-title" data-part="cases"><span data-title="cases">{{ t.cases_heading }}</span><span data-title="playground" aria-hidden="true">{{ t.playground_heading }}</span></h2>
       <ul ref="{{ trackRef }}" onFocus="{{ onFocusIn }}" style="display: flex; align-items: flex-start; gap: calc(40 * var(--u)); width: max-content; will-change: transform; color: rgb(39,32,40);">
-        <li style="width: calc(798 * var(--u));">
+        <li style="width: calc(505 * var(--u));">
           <a href="{{ plataHref }}" style="display: flex; flex-direction: column; gap: calc(24 * var(--u)); opacity: 1;">
-          <div data-cursor="{{ t.cursor_open }}" role="img" aria-label="{{ t.plata_image }}" style="position: relative; overflow: hidden; isolation: isolate; height: calc(453 * var(--u)); border-radius: calc(40 * var(--u));"><div data-zoom="" aria-hidden="true" style="position: absolute; inset: 0; background: url(assets/plata-cover.webp) center / cover no-repeat;"></div></div>
+          <div data-cursor="{{ t.cursor_open }}" role="img" aria-label="{{ t.plata_image }}" style="position: relative; overflow: hidden; isolation: isolate; height: calc(666 * var(--u)); background: rgb(19,21,23); border-radius: calc(40 * var(--u));"><video data-loop="" data-zoom="" src="media/plata-cover.mp4" poster="assets/plata-cover-poster.webp" autoPlay="{{ true }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" preload="auto" aria-hidden="true" tabindex="-1" disablePictureInPicture="{{ true }}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none;"></video><img src="assets/logo-plata.webp" alt="" aria-hidden="true" draggable="false" style="position: absolute; right: calc(23.4 * var(--u)); bottom: calc(25.4 * var(--u)); width: calc(100.6 * var(--u)); height: calc(36.1 * var(--u)); z-index: 2; pointer-events: none;"></div>
           <h3 style="font-weight: 300; font-size: var(--t-home-card); line-height: 1.25; text-box: trim-both cap alphabetic;">{{ t.plata_title }}</h3>
+          </a>
+        </li>
+        <li style="width: calc(798 * var(--u));">
+          <a href="{{ promoHref }}" style="display: flex; flex-direction: column; gap: calc(24 * var(--u)); opacity: 1;">
+            <div data-cursor="{{ t.cursor_open_nda }}" role="img" aria-label="{{ t.event_image }}" style="position: relative; width: calc(798 * var(--u)); height: calc(453 * var(--u)); overflow: hidden; isolation: isolate; border-radius: calc(40 * var(--u)); background: rgb(243,242,243);">
+              <video data-loop="" data-zoom="" src="media/stekovka-cover.mp4" poster="assets/stekovka-cover-poster.webp" autoPlay="{{ true }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" preload="auto" aria-hidden="true" tabindex="-1" disablePictureInPicture="{{ true }}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none;"></video><img src="assets/logo-tbank.svg" alt="" aria-hidden="true" draggable="false" style="position: absolute; right: calc(24 * var(--u)); bottom: calc(22 * var(--u)); width: calc(33 * var(--u)); height: calc(33 * var(--u)); z-index: 2; pointer-events: none;">
+            </div>
+            <div class="home-card-text" style="display: flex; flex-direction: column; gap: calc(16 * var(--u));">
+              <h3 style="font-weight: 300; font-size: var(--t-home-card); line-height: 1.25; text-box: trim-both cap alphabetic;">{{ t.event_title }}</h3>
+              <span style="font-weight: 300; font-size: var(--t-home-card); line-height: 1.25; white-space: nowrap; color: rgb(178,178,178); text-box: trim-both cap alphabetic;">NDA</span>
+            </div>
           </a>
         </li>
         <li style="width: calc(505 * var(--u));">
           <a href="{{ predictionHref }}" style="display: flex; flex-direction: column; gap: calc(24 * var(--u)); opacity: 1;">
-          <div data-cursor="{{ t.cursor_open_nda }}" role="img" aria-label="{{ t.banking_image }}" style="position: relative; overflow: hidden; isolation: isolate; height: calc(666 * var(--u)); border-radius: calc(40 * var(--u));"><div data-zoom="" aria-hidden="true" style="position: absolute; inset: 0; background: url(assets/case-banking.webp?v=2) 39.604% 50% / 175.842% 100% no-repeat;"></div></div>
+          <div data-cursor="{{ t.cursor_open_nda }}" role="img" aria-label="{{ t.banking_image }}" style="position: relative; overflow: hidden; isolation: isolate; height: calc(666 * var(--u)); border-radius: calc(40 * var(--u));"><video data-loop="" data-zoom="" src="media/banking-cover.mp4?v=5" poster="assets/banking-cover-poster.webp?v=5" autoPlay="{{ true }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" preload="auto" aria-hidden="true" tabindex="-1" disablePictureInPicture="{{ true }}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none;"></video><img src="assets/logo-alfa.svg" alt="" aria-hidden="true" draggable="false" style="position: absolute; right: calc(21 * var(--u)); bottom: calc(21 * var(--u)); width: calc(48 * var(--u)); height: calc(48 * var(--u)); z-index: 2; pointer-events: none;"></div>
           <div class="home-card-text" style="display: flex; flex-direction: column; gap: calc(16 * var(--u));">
             <h3 style="font-weight: 300; font-size: var(--t-home-card); line-height: 1.25; text-box: trim-both cap alphabetic;">{{ t.banking_title }}</h3>
             <span style="font-weight: 300; font-size: var(--t-home-card); line-height: 1.25; white-space: nowrap; color: rgb(178,178,178); text-box: trim-both cap alphabetic;">NDA</span>
@@ -123,12 +134,6 @@ a:focus-visible{outline:2px solid rgb(205,188,39);outline-offset:4px;border-radi
               <video data-loop="" data-zoom="" src="media/1.mp4" autoPlay="{{ true }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" preload="auto" aria-hidden="true" tabindex="-1" disablePictureInPicture="{{ true }}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none;"></video>
             </div>
             <h3 style="font-weight: 300; font-size: var(--t-home-card); line-height: 1.25; text-box: trim-both cap alphabetic;">{{ t.wecoop_title }}</h3>
-          </a>
-        </li>
-        <li style="width: calc(505 * var(--u));">
-          <a href="{{ promoHref }}" style="display: flex; flex-direction: column; gap: calc(24 * var(--u)); opacity: 1;">
-          <div data-cursor="{{ t.cursor_open }}" role="img" aria-label="{{ t.event_image }}" style="position: relative; overflow: hidden; isolation: isolate; height: calc(666 * var(--u)); border-radius: calc(40 * var(--u));"><div data-zoom="" aria-hidden="true" style="position: absolute; inset: 0; background: url(assets/case-promo-iphone.webp) 52.5% 75.6% / 189.909% 108% no-repeat;"></div></div>
-          <h3 style="font-weight: 300; font-size: var(--t-home-card); line-height: 1.25; text-box: trim-both cap alphabetic;">{{ t.event_title }}</h3>
           </a>
         </li>
         <li data-playground-start="" style="width: calc(623 * var(--u)); display: flex; flex-direction: column; gap: calc(24 * var(--u));">
@@ -195,13 +200,24 @@ a:focus-visible{outline:2px solid rgb(205,188,39);outline-offset:4px;border-radi
     <ul style="display: flex; flex-direction: column; gap: calc(32 * var(--m)); color: rgb(39,32,40);">
       <li>
         <a href="{{ plataHref }}" style="display: flex; flex-direction: column; gap: calc(14.3 * var(--m)); opacity: 1;">
-        <div role="img" aria-label="{{ t.plata_image }}" style="position: relative; overflow: hidden; isolation: isolate; width: 100%; aspect-ratio: 343 / 240; border-radius: calc(17.093 * var(--m));"><div data-zoom="" aria-hidden="true" style="position: absolute; inset: 0; background: url(assets/plata-cover.webp) center / cover no-repeat;"></div></div>
+        <div role="img" aria-label="{{ t.plata_image }}" style="position: relative; overflow: hidden; isolation: isolate; width: 100%; aspect-ratio: 343 / 240; background: rgb(19,21,23); border-radius: calc(17.093 * var(--m));"><video data-loop="" data-zoom="" src="media/plata-cover-m.mp4" poster="assets/plata-cover-m-poster.webp" autoPlay="{{ true }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" preload="auto" aria-hidden="true" tabindex="-1" disablePictureInPicture="{{ true }}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none;"></video><img src="assets/logo-plata.webp" alt="" aria-hidden="true" draggable="false" style="position: absolute; right: calc(10.5 * var(--m)); bottom: calc(11.5 * var(--m)); width: calc(46 * var(--m)); height: calc(16.5 * var(--m)); z-index: 2; pointer-events: none;"></div>
         <h3 class="m-card m-title" style="font-weight: 300; line-height: 1.1172; text-box: trim-both cap alphabetic;">{{ t.plata_title }}</h3>
         </a>
       </li>
       <li>
+        <a href="{{ promoHref }}" style="display: flex; flex-direction: column; gap: calc(14.3 * var(--m)); opacity: 1;">
+          <div role="img" aria-label="{{ t.event_image }}" style="position: relative; width: 100%; aspect-ratio: 343 / 240; overflow: hidden; isolation: isolate; border-radius: calc(17.243 * var(--m)); background: rgb(243,242,243);">
+            <video data-loop="" data-zoom="" src="media/stekovka-cover-m.mp4" poster="assets/stekovka-cover-m-poster.webp" autoPlay="{{ true }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" preload="auto" aria-hidden="true" tabindex="-1" disablePictureInPicture="{{ true }}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none;"></video><img src="assets/logo-tbank.svg" alt="" aria-hidden="true" draggable="false" style="position: absolute; right: calc(10 * var(--m)); bottom: calc(9 * var(--m)); width: calc(17 * var(--m)); height: calc(17 * var(--m)); z-index: 2; pointer-events: none;">
+          </div>
+          <div class="m-title-nda" style="display: flex; flex-direction: column; gap: calc(8 * var(--m));">
+            <h3 class="m-card" style="font-weight: 300; line-height: 1.1172; text-box: trim-both cap alphabetic;">{{ t.event_title }}</h3>
+            <span class="m-nda" style="font-weight: 300; line-height: 1.1172; color: rgb(178,178,178); text-box: trim-both cap alphabetic;">NDA</span>
+          </div>
+        </a>
+      </li>
+      <li>
         <a href="{{ predictionHref }}" style="display: flex; flex-direction: column; gap: calc(14.3 * var(--m)); opacity: 1;">
-        <div role="img" aria-label="{{ t.banking_image }}" style="position: relative; overflow: hidden; isolation: isolate; width: 100%; aspect-ratio: 343 / 240; border-radius: calc(17.093 * var(--m));"><div data-zoom="" aria-hidden="true" style="position: absolute; inset: 0; background: url(assets/case-banking.webp?v=2) center / cover no-repeat;"></div></div>
+        <div role="img" aria-label="{{ t.banking_image }}" style="position: relative; overflow: hidden; isolation: isolate; width: 100%; aspect-ratio: 343 / 240; border-radius: calc(17.093 * var(--m));"><video data-loop="" data-zoom="" src="media/banking-cover-m.mp4?v=5" poster="assets/banking-cover-m-poster.webp?v=5" autoPlay="{{ true }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" preload="auto" aria-hidden="true" tabindex="-1" disablePictureInPicture="{{ true }}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none;"></video><img src="assets/logo-alfa.svg" alt="" aria-hidden="true" draggable="false" style="position: absolute; right: calc(8 * var(--m)); bottom: calc(8 * var(--m)); width: calc(24 * var(--m)); height: calc(24 * var(--m)); z-index: 2; pointer-events: none;"></div>
         <div class="m-title-nda" style="display: flex; flex-direction: column; gap: calc(8 * var(--m));">
           <h3 class="m-card" style="font-weight: 300; line-height: 1.1172; text-box: trim-both cap alphabetic;">{{ t.banking_title }}</h3>
           <span class="m-nda" style="font-weight: 300; line-height: 1.1172; color: rgb(178,178,178); text-box: trim-both cap alphabetic;">NDA</span>
@@ -214,12 +230,6 @@ a:focus-visible{outline:2px solid rgb(205,188,39);outline-offset:4px;border-radi
             <video data-loop="" data-zoom="" src="media/1.mp4" autoPlay="{{ true }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" preload="auto" aria-hidden="true" tabindex="-1" disablePictureInPicture="{{ true }}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none;"></video>
           </div>
           <h3 class="m-card m-title" style="font-weight: 300; line-height: 1.1172; text-box: trim-both cap alphabetic;">{{ t.wecoop_title }}</h3>
-        </a>
-      </li>
-      <li>
-        <a href="{{ promoHref }}" style="display: flex; flex-direction: column; gap: calc(14.3 * var(--m)); opacity: 1;">
-        <div role="img" aria-label="{{ t.event_image }}" style="position: relative; overflow: hidden; isolation: isolate; width: 100%; aspect-ratio: 343 / 240; border-radius: calc(17.093 * var(--m));"><div data-zoom="" aria-hidden="true" style="position: absolute; inset: 0; background: url(assets/case-promo-iphone.webp) 66.3% 64% / 108% auto no-repeat;"></div></div>
-        <h3 class="m-text m-title" style="font-weight: 300; line-height: 1.1172; text-box: trim-both cap alphabetic;">{{ t.event_title }}</h3>
         </a>
       </li>
     </ul>
