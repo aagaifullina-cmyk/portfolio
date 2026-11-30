@@ -28,8 +28,8 @@
 <link rel="stylesheet" href="cursor.css?v=1">
 <script src="cursor.js?v=1" defer></script>
 <script src="lang.js?v=3"></script>
-<script src="i18n/site-texts.js?v=14"></script>
-<script src="i18n/case-texts.js?v=10"></script>
+<script src="i18n/site-texts.js?v=15"></script>
+<script src="i18n/case-texts.js?v=13"></script>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -206,18 +206,18 @@ video{display:block}
     <h2 id="more" style="max-width: 900px; font-weight: 400; font-size: var(--t-heading); line-height: 1.2; color: rgb(39,32,40); text-wrap: balance; text-box: trim-both cap alphabetic;">{{ t.explore_heading }}</h2>
     <ul class="more-grid">
       <li>
+        <a href="{{ plataHref }}" class="more-card">
+          <div class="more-media" data-cursor="{{ t.cursor_open }}"><img src="assets/plata-cover-m-poster.webp" alt="{{ t.more_plata_alt }}" loading="lazy" decoding="async" width="1028" height="720"><img src="assets/logo-plata.webp" alt="" aria-hidden="true" style="position: absolute; right: 3%; bottom: 3.6%; left: auto; top: auto; width: 10%; height: auto; inset: auto 3% 3.6% auto; object-fit: contain; z-index: 2;"></div>
+          <h3 class="more-title">{{ t.more_plata_title }}</h3>
+        </a>
+      </li>
+      <li>
         <a href="{{ predictionHref }}" class="more-card">
-          <div class="more-media" data-cursor="{{ t.cursor_open_nda }}"><img src="assets/case-banking.webp?v=2" alt="{{ t.more_banking_alt }}" loading="lazy" decoding="async" width="1800" height="1350"></div>
+          <div class="more-media" data-cursor="{{ t.cursor_open_nda }}"><img src="assets/banking-more.webp" alt="{{ t.more_banking_alt }}" loading="lazy" decoding="async" width="1200" height="800"><img src="assets/logo-alfa.svg" alt="" aria-hidden="true" style="position: absolute; right: 3%; bottom: 3.6%; left: auto; top: auto; width: 5%; height: auto; inset: auto 3% 3.6% auto; object-fit: contain; z-index: 2;"></div>
           <div class="more-text">
             <h3 class="more-title">{{ t.more_banking_title }}</h3>
             <span class="more-tag">NDA</span>
           </div>
-        </a>
-      </li>
-      <li>
-        <a href="{{ promoHref }}" class="more-card">
-          <div class="more-media" data-cursor="{{ t.cursor_open }}"><img src="assets/case-promo-iphone.webp" alt="{{ t.more_promo_alt }}" loading="lazy" decoding="async" width="2000" height="1500"></div>
-          <h3 class="more-title">{{ t.more_promo_title }}</h3>
         </a>
       </li>
     </ul>
@@ -333,7 +333,7 @@ class Component extends DCLogic {
     track('portfolio_case_opened', { case_name: 'wecoop', page_path: window.location.pathname });
     this.stopDepth = trackScrollDepth('wecoop');
     this.rio = setupReveal();
-    this.unscale = setupScrollScale();
+    this.unscale = null; // scroll scale off site-wide (to restore: this.unscale = setupScrollScale();)
     this.rm = window.matchMedia('(prefers-reduced-motion: reduce)');
     const vids = Array.from(document.querySelectorAll('video[data-src]'));
     const load = (v) => {
@@ -368,7 +368,7 @@ class Component extends DCLogic {
   }
   renderVals() {
     const isFile = typeof location !== 'undefined' && /\.dc\.html$/i.test(location.pathname);
-    return { t: pageText(this.state.lang), homeHref: isFile ? 'Portfolio.dc.html' : '/', privacyHref: isFile ? 'Privacy.dc.html' : '/privacy', predictionHref: isFile ? 'BankingMiniApp.dc.html' : '/banking-mini-app', promoHref: isFile ? 'TBankPromo.dc.html' : '/t-bank-promo' };
+    return { t: pageText(this.state.lang), plataHref: isFile ? 'Plata.dc.html' : '/plata', homeHref: isFile ? 'Portfolio.dc.html' : '/', privacyHref: isFile ? 'Privacy.dc.html' : '/privacy', predictionHref: isFile ? 'BankingMiniApp.dc.html' : '/banking-mini-app', promoHref: isFile ? 'TBankPromo.dc.html' : '/t-bank-promo' };
   }
 }
 </script>

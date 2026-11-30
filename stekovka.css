@@ -1,0 +1,28 @@
+/* T-Bank promo case (Stekovka): browser windows with scroll-driven animations. Shared tokens come from type.css. */
+
+/* Panel: the same size, radius and background as the media blocks in the other cases */
+.stk-panel{position:relative;height:calc(100cqw * 0.6333 + 53.5px);border-radius:clamp(17.243px, calc(17.243px + (100vw - 375px) * 0.0017949), 20px);background:rgb(243,242,243);overflow:hidden}
+
+/* Browser window from the Figma layout (1582 x 1000), centred in the panel */
+.stk-window{position:absolute;left:50%;top:50%;width:88%;aspect-ratio:1582 / 1000;transform:translate(-50%,-50%);border-radius:1.392% / 2.202%;background:#fff;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.10),0 4px 14px rgba(0,0,0,.05)}
+.stk-stage{position:absolute;left:0;top:0;width:1582px;height:1000px;transform-origin:0 0;transform:scale(var(--stk-scale,1))}
+.stk-layer{position:absolute;display:block;max-width:none;pointer-events:none;user-select:none;-webkit-user-drag:none;will-change:transform,opacity}
+.stk-glass{position:absolute;top:63px;height:39px;border-radius:12px;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2)}
+
+/* Static window screenshots (they already have the window chrome and rounded corners) */
+.stk-static > img{position:absolute;left:50%;top:50%;width:88%;height:auto;transform:translate(-50%,-50%);border-radius:1.392% / 2.197%;box-shadow:0 30px 80px rgba(0,0,0,.10),0 4px 14px rgba(0,0,0,.05)}
+
+/* The 404 screen has larger inner corners than the window chrome: the image is clipped to them */
+.stk-static--404 > img{border-radius:2.402% / 3.796%}
+
+/* Scroll scenes: the panel sticks in the middle of the screen while the spacer scrolls past */
+.stk-scroll{position:relative;container-type:inline-size}
+/* pinned in the middle of the screen (top is set by stekovka.js); never taller than the screen */
+.stk-scroll > .stk-panel{position:sticky;top:max(16px, calc((100vh - (100cqw * 0.6333 + 53.5px)) / 2));height:min(calc(100cqw * 0.6333 + 53.5px), calc(100vh - 48px))}
+.stk-spacer{height:110vh}
+.stk-scroll--buildings .stk-spacer{height:180vh}
+
+@media (prefers-reduced-motion: reduce){
+  .stk-scroll > .stk-panel{position:relative;top:auto}
+  .stk-spacer{display:none}
+}
