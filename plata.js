@@ -159,17 +159,26 @@
     img('e-pay-status', 'left:0;top:0;width:402px;height:62px', pay);
     img('e-pay-tabbar', 'left:0;top:761px;width:402px;height:114px', pay);
     var home = layer(stage); img('e-home', '', home).classList.add('pl-full');
-    var onb1 = layer(stage); img('e-onb1', '', onb1).classList.add('pl-full');
-    var onb2 = layer(stage); img('e-onb2', '', onb2).classList.add('pl-full');
+    // onboarding: only the illustration pages; the top bar, dots and Continue stay in place
+    var onb = layer(stage, 'overflow:hidden');
+    var onb1 = layer(onb); img('e-onb1c', '', onb1).classList.add('pl-full');
+    var onb2 = layer(onb); img('e-onb2c', '', onb2).classList.add('pl-full');
+    var top1 = img('e-onbtop1', 'left:0;top:0;width:402px;height:140px', onb);
+    var top2 = img('e-onbtop2', 'left:0;top:0;width:402px;height:140px;opacity:0', onb);
+    img('e-onbbtn', 'left:20px;top:764px;width:362px;height:56px', onb);
+    var dots = [189, 204.5].map(function (x) { return mk('div', '', 'position:absolute;left:' + x + 'px;top:726px;width:8px;height:8px;border-radius:4px', onb); });
+    var DOT1 = ['#131517', '#70737B'], DOT2 = ['#666666', '#FFFFFF'];
+    function dotColors(c) { dots[0].style.background = c[0]; dots[1].style.background = c[1]; }
     var t = mk('div', 'pl-tap', '', stage);
 
     function reset() {
-      [pay, home, onb1, onb2, payContent, t].forEach(function (el) { el.getAnimations().forEach(function (a) { a.cancel(); }); });
+      [pay, home, onb, onb1, onb2, top2, dots[0], dots[1], payContent, t].forEach(function (el) { el.getAnimations().forEach(function (a) { a.cancel(); }); });
       set(home, { opacity: 1, transform: '' }); set(payContent, { transform: '' });
-      set(onb1, { transform: 'translateY(874px)' }); set(onb2, { transform: 'translateX(402px)' });
+      set(onb, { transform: 'translateY(874px)' }); set(onb1, { transform: 'none' }); set(onb2, { transform: 'translateX(402px)' });
+      set(top2, { opacity: 0 }); dotColors(DOT1);
       set(t, { opacity: 0 });
     }
-    function still() { reset(); set(home, { opacity: 0 }); set(onb1, { transform: 'none' }); ctl.cap(1); }
+    function still() { reset(); set(home, { opacity: 0 }); set(onb, { transform: 'none' }); ctl.cap(1); }
 
     async function play(run) {
       reset(); ctl.cap(-1);
@@ -181,23 +190,31 @@
       await run.anim(payContent, [{ transform: 'none' }, { transform: 'translateY(-110px)' }], 650, 'cubic-bezier(.45,0,.2,1)');
       await run.wait(1500);
       await tap(run, t, 284, 652);
-      await run.anim(onb1, [{ transform: 'translateY(874px)' }, { transform: 'none' }], 450, 'cubic-bezier(.2,.8,.2,1)');
+      await run.anim(onb, [{ transform: 'translateY(874px)' }, { transform: 'none' }], 450, 'cubic-bezier(.2,.8,.2,1)');
       ctl.cap(1);
       await run.wait(1900);
       await tap(run, t, 201, 792);
-      bg(run, run.anim(onb1, [{ transform: 'none' }, { transform: 'translateX(-402px)' }], 450, PUSH));
-      await run.anim(onb2, [{ transform: 'translateX(402px)' }, { transform: 'none' }], 450, PUSH);
+      // the pictures page, the active dot switches, the button stays put
+      var PAGE = 'cubic-bezier(.33,0,.15,1)';
+      bg(run, run.anim(top2, [{ opacity: 0 }, { opacity: 1 }], 520, 'ease-in-out'));
+      bg(run, run.anim(dots[0], [{ background: DOT1[0] }, { background: DOT2[0] }], 300, 'ease-in-out', 120));
+      bg(run, run.anim(dots[1], [{ background: DOT1[1] }, { background: DOT2[1] }], 300, 'ease-in-out', 120));
+      bg(run, run.anim(onb1, [{ transform: 'none' }, { transform: 'translateX(-402px)' }], 560, PAGE));
+      await run.anim(onb2, [{ transform: 'translateX(402px)' }, { transform: 'none' }], 560, PAGE);
+      off(top2); set(top2, { opacity: 1 }); [0, 1].forEach(function (i) { off(dots[i]); }); dotColors(DOT2);
+      off(onb1); set(onb1, { transform: 'translateX(-402px)' }); off(onb2); set(onb2, { transform: 'none' });
       await run.wait(3600);
       // back to the start: Home fades in over everything
       stage.appendChild(home); stage.appendChild(t);
       await run.anim(home, [{ opacity: 0 }, { opacity: 1 }], 700, 'ease');
-      stage.insertBefore(home, onb1);
+      stage.insertBefore(home, onb);
     }
     return { play: play, reset: reset, still: still, steps: 3 };
   }
 
   /* ------------------------------------------------ story: protecting the QR */
   function qrStory(stage, ctl) {
+    var VEIL = '#EEF0F3';
     var ready = layer(stage); img('q-amount-ready', '', ready).classList.add('pl-full');
     var gen = layer(stage); img('q-generating', '', gen).classList.add('pl-full');
     img('q-spinner', 'left:189px;top:780px;width:24px;height:24px', gen).classList.add('pl-spin');
@@ -205,10 +222,21 @@
     var amountImg = img('q-amount', 'left:101px;top:415px;width:191px;height:64px', sheet);
     var share = img('q-share', 'left:298px;top:30px;width:104px;height:124px', sheet);
     var card = img('q-card', 'left:81px;top:153px;width:240px;height:240px', sheet);
-    var info = img('q-info', 'left:20px;top:413px;width:362px;height:234px', sheet);
-    var btns = img('q-btns', 'left:20px;top:698px;width:362px;height:122px', sheet);
+    var info = img('q-info', 'left:20px;top:413px;width:362px;height:234px;opacity:0', sheet);
+    function piece(name, x, y, w, h, clip) { return img(name, 'left:' + x + 'px;top:' + y + 'px;width:' + w + 'px;height:' + h + 'px;clip-path:inset(' + clip + ')', sheet); }
+    var parts = [
+      piece('q-info', 20, 413, 362, 234, '0 186px 148px 0'),
+      piece('q-info', 20, 413, 362, 234, '0 0 148px 186px'),
+      piece('q-info', 20, 413, 362, 234, '96px 0 74px 0'),
+      piece('q-info', 20, 413, 362, 234, '170px 0 0 0')];
+    var btns = img('q-btns', 'left:20px;top:698px;width:362px;height:122px;opacity:0', sheet);
+    parts.push(piece('q-btns', 20, 698, 362, 122, '0 0 66px 0'), piece('q-btns', 20, 698, 362, 122, '80px 0 0 0'));
     var cv = stageCanvas(sheet);
-    var pill = img('q-showpill', 'left:123.5px;top:241px;width:156px;height:68px;transform-origin:78px 34px', sheet);
+    // Show QR pill built from parts so it can collapse: text slides left, eye slides to the centre
+    var pill = mk('div', '', 'position:absolute;left:0;top:0;width:402px;height:874px;pointer-events:none', sheet);
+    var pbg = mk('div', '', 'position:absolute;left:135.5px;top:251px;width:132px;height:44px;border-radius:22px;background:#fff;box-shadow:0 2px 16px rgba(18,20,22,.06),0 1px 3px rgba(18,20,22,.035);transform-origin:50% 50%', pill);
+    var peye = img('q-pilleye', 'left:141.5px;top:261px;width:32px;height:24px', pill);
+    var ptxt = img('q-pilltext', 'left:175.5px;top:261px;width:78px;height:24px', pill);
     var t = mk('div', 'pl-tap', '', stage);
 
     /* particle data (built once the images have loaded) */
@@ -226,7 +254,7 @@
         var sx = 101 + starts[i][0] / amt.naturalWidth * 191, sy = 415 + starts[i][1] / amt.naturalHeight * 64;
         var u = targets[i][0] / qr.naturalWidth, v = targets[i][1] / qr.naturalHeight;
         var t0 = 0.5 + ((sx - 101) / 191) * 0.4 + r() * 0.03;
-        var ang = r() * Math.PI * 2, dist = 8 + r() * 26;
+        var ang = r() * Math.PI * 2, dist = 4 + r() * 14;
         var tsc = t0 + 0.4 + r() * 0.1, g0 = Math.max(tsc + 0.05, 1.0 + r() * 0.3);
         gp.push({ sx: sx, sy: sy, u: u, v: v, t0: t0, tsc: tsc, g0: g0, g1: g0 + 0.5 + r() * 0.15,
           dx: Math.cos(ang) * dist, dy: Math.sin(ang) * dist - 6, size: 2.2 + r() * 1.6,
@@ -238,9 +266,21 @@
       for (var j = 0; j < 900; j++) {
         var x = 87 + rs() * 228, y = 159 + rs() * 228, d = Math.hypot(x - 201, y - 273) || 1;
         sp.push({ x: x, y: y, s: 1.2 + rs() * 0.9, o: 0.15 + rs() * 0.6, ph: rs() * 6.28, ph2: rs() * 6.28, w: 1.4 + rs() * 1.6,
-          ux: (x - 201) / d, uy: (y - 273) / d, push: 18 + rs() * 34, jx: (rs() - 0.5) * 10, jy: (rs() - 0.5) * 10,
+          ux: (x - 201) / d, uy: (y - 273) / d, push: 10 + rs() * 18, jx: (rs() - 0.5) * 5, jy: (rs() - 0.5) * 5,
           t0: 0.06 + (d / 170) * 0.2 + rs() * 0.05, dur: 0.35 + rs() * 0.2 });
       }
+    });
+
+    // where each spoiler dot starts when the QR breaks apart
+    var dp = null;
+    ready$.then(function () {
+      if (!qrImage || !sp) return;
+      var pts = samplePixels(qrImage, function (r, g, b, a) { return a > 200 && r < 90 && g < 90 && b < 90; }, sp.length, 33);
+      dp = sp.map(function (q, k) {
+        var pt = pts[k % pts.length], r = rng(k + 7);
+        return { x0: END.x + pt[0] / qrImage.naturalWidth * END.s, y0: END.y + pt[1] / qrImage.naturalHeight * END.s,
+          t0: r() * 0.25, dur: 0.55 + r() * 0.35, cx: (r() - 0.5) * 18, cy: (r() - 0.5) * 18 };
+      });
     });
 
     /* canvas renderers */
@@ -250,7 +290,7 @@
       if (!mode) return;
       var ctx = cv.ctx; cv.clear();
       var s = (now - t0ms) / 1000;
-      if (mode === 'gen') drawGen(ctx, s); else drawSpoiler(ctx, s, now);
+      if (mode === 'gen') drawGen(ctx, s); else if (mode === 'dissolve') drawDissolve(ctx, s); else drawSpoiler(ctx, s, now);
       raf = requestAnimationFrame(loop);
     }
     function startLoop(m) { mode = m; t0ms = performance.now(); if (!raf) raf = requestAnimationFrame(loop); }
@@ -278,16 +318,34 @@
       }
       ctx.globalAlpha = 1;
     }
+    // the QR breaks into drifting dots that settle into the spoiler
+    function drawDissolve(ctx, s) {
+      if (!sp || !dp) return;
+      ctx.save(); roundRect(ctx, 81, 153, 240, 240, 38.4); ctx.clip();
+      ctx.globalAlpha = easeInOut(prog(s, 0.05, 0.55)); ctx.fillStyle = VEIL; ctx.fillRect(81, 153, 240, 240);
+      ctx.fillStyle = '#1C1C1E';
+      for (var i = 0; i < sp.length; i++) {
+        var p = sp[i], d = dp[i];
+        var sx = p.x + Math.sin(s * p.w + p.ph) * 2, sy = p.y + Math.cos(s * p.w * 0.8 + p.ph2) * 2;
+        var q = easeInOut(prog(s, d.t0, d.t0 + d.dur));
+        var mx = (d.x0 + sx) / 2 + d.cx, my = (d.y0 + sy) / 2 + d.cy;
+        var x = (1 - q) * (1 - q) * d.x0 + 2 * (1 - q) * q * mx + q * q * sx;
+        var y = (1 - q) * (1 - q) * d.y0 + 2 * (1 - q) * q * my + q * q * sy;
+        ctx.globalAlpha = lerp(1, clamp(p.o + Math.sin(s * p.w * 1.7 + p.ph2) * 0.3, 0.05, 1), q);
+        ctx.beginPath(); ctx.arc(x, y, lerp(1.6, p.s / 2, q), 0, 6.2832); ctx.fill();
+      }
+      ctx.restore(); ctx.globalAlpha = 1;
+    }
     function drawSpoiler(ctx, s, now) {
       if (!sp) return;
       var rv = revealAt ? (now - revealAt) / 1000 : -1;
       var veilA = rv < 0 ? 1 : 1 - easeInOut(prog(rv, 0.06, 0.55));
       var fadeIn = mode === 'spoiler-in' ? easeOut(prog(s, 0, 0.4)) : 1;
       ctx.save(); roundRect(ctx, 81, 153, 240, 240, 38.4); ctx.clip();
-      if (veilA > 0) { ctx.globalAlpha = veilA * fadeIn; ctx.fillStyle = '#fff'; ctx.fillRect(81, 153, 240, 240); }
+      if (veilA > 0) { ctx.globalAlpha = veilA * fadeIn; ctx.fillStyle = VEIL; ctx.fillRect(81, 153, 240, 240); }
       ctx.fillStyle = '#1C1C1E';
       for (var i = 0; i < sp.length; i++) {
-        var p = sp[i], x = p.x + Math.sin(s * p.w + p.ph) * 3.2, y = p.y + Math.cos(s * p.w * 0.8 + p.ph2) * 3.2;
+        var p = sp[i], x = p.x + Math.sin(s * p.w + p.ph) * 2, y = p.y + Math.cos(s * p.w * 0.8 + p.ph2) * 2;
         var a = clamp(p.o + Math.sin(s * p.w * 1.7 + p.ph2) * 0.3, 0.05, 1) * fadeIn;
         if (rv >= 0) {
           var q = prog(rv, p.t0, p.t0 + p.dur);
@@ -304,6 +362,8 @@
 
     function reset() {
       stopLoop(); revealAt = 0;
+      [pbg, peye, ptxt].forEach(function (el) { off(el); set(el, { opacity: 1, transform: '' }); }); set(pbg, { left: '135.5px', width: '132px' });
+      parts.forEach(function (el) { off(el); set(el, { opacity: 0, transform: '' }); });
       [ready, gen, sheet, amountImg, share, card, info, btns, pill, t].forEach(function (el) { el.getAnimations().forEach(function (a) { a.cancel(); }); });
       set(gen, { opacity: 0 }); set(sheet, { transform: 'translateY(874px)', opacity: 1 });
       [share, card, info, btns, pill].forEach(function (el) { set(el, { opacity: 0, transform: '' }); });
@@ -326,24 +386,36 @@
       await run.wait(3100);
       set(card, { opacity: 1 }); stopLoop();
       run.anim(share, [{ opacity: 0 }, { opacity: 1 }], 450, 'ease-in-out').catch(function () {});
-      run.anim(btns, [{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], 450, 'ease-in-out', 30).catch(function () {});
-      await run.anim(info, [{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], 450, 'ease-out', 100);
+      // the details appear one after another
+      for (var k = 0; k < parts.length; k++) {
+        run.anim(parts[k], [{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], 520, 'cubic-bezier(.25,.1,.25,1)', 80 + k * 60).catch(function () {});
+      }
+      await run.wait(80 + parts.length * 60 + 520);
       ctl.cap(1);
-      await run.wait(2200);
-      // after a while the QR hides itself behind the spoiler
+      await run.wait(1900);
+      // after a while the QR dissolves into the spoiler
       ctl.cap(2);
-      startLoop('spoiler-in');
       run.anim(share, [{ opacity: 1 }, { opacity: 0 }], 300, 'ease').catch(function () {});
-      await run.anim(pill, [{ opacity: 0 }, { opacity: 1 }], 400, 'ease', 150);
-      mode = 'spoiler';
-      await run.wait(3200);
+      startLoop('dissolve');
+      await run.wait(450);
+      run.anim(pill, [{ opacity: 0 }, { opacity: 1 }], 500, 'cubic-bezier(.25,.1,.25,1)').catch(function () {});
+      await run.wait(700);
+      mode = 'spoiler'; t0ms = performance.now() - 1150;
+      await run.wait(2200);
       await tap(run, t, 201, 275);
-      // tap Show QR: the particles scatter and the QR comes back
+      // tap Show QR: the pill collapses (text slides left, the eye moves to the centre)
+      off(pill); set(pill, { opacity: 1, transform: 'none' });
+      run.anim(ptxt, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateX(-18px)' }], 340, 'cubic-bezier(.4,0,.2,1)').catch(function () {});
+      run.anim(peye, [{ transform: 'none' }, { transform: 'translateX(43.5px)' }], 360, 'cubic-bezier(.4,0,.2,1)').catch(function () {});
+      await run.anim(pbg, [{ left: '135.5px', width: '132px' }, { left: '179.5px', width: '44px' }], 360, 'cubic-bezier(.4,0,.2,1)');
+      await run.wait(220);
+      // then the circle shrinks away, the dots scatter and the QR comes back
       revealAt = performance.now();
-      run.anim(pill, [{ opacity: 1, transform: 'none' }, { opacity: 1, transform: 'scale(.22)', offset: 0.6 }, { opacity: 0, transform: 'scale(.15)' }], 900, 'ease-in-out').catch(function () {});
-      run.anim(share, [{ opacity: 0 }, { opacity: 0, offset: 0.65 }, { opacity: 1 }], 920, 'ease').catch(function () {});
+      run.anim(peye, [{ opacity: 1, transform: 'translateX(43.5px)' }, { opacity: 0, transform: 'translateX(43.5px) scale(.6)' }], 260, 'cubic-bezier(.4,0,.2,1)').catch(function () {});
+      await run.anim(pbg, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(.5)' }], 300, 'cubic-bezier(.4,0,.2,1)');
+      run.anim(share, [{ opacity: 0 }, { opacity: 1 }], 500, 'ease').catch(function () {});
       await run.wait(1050);
-      await run.wait(3600);
+      await run.wait(3200);
       // fade back to the amount screen and start again
       run.anim(gen, [{ opacity: 1 }, { opacity: 0 }], 500, 'ease').catch(function () {});
       await run.anim(sheet, [{ opacity: 1 }, { opacity: 0 }], 500, 'ease');
