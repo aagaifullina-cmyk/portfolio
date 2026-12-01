@@ -31,7 +31,7 @@
 <script src="i18n/site-texts.js?v=14"></script>
 <script src="i18n/case-texts.js?v=13"></script>
 <link rel="stylesheet" href="plata.css?v=15">
-<script src="plata.js?v=15"></script>
+<script src="plata.js?v=17"></script>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -98,7 +98,11 @@ video{display:block}
       <h2>{{ t.research_label }}</h2>
       <div class="pl-sec-body">
         <h3>{{ t.research_heading }}</h3>
-        <div class="pl-text"><p>{{ t.research_text1 }}</p><p>{{ t.research_text2 }}</p></div>
+        <div class="pl-text"><p>{{ t.research_text1 }}</p><p>{{ t.research_text2 }}</p><p>{{ t.refs_text }}</p></div>
+        <div>
+          <div class="pl-row"><h4>Santander <span class="pl-row-tag">· {{ t.refs_row1_tag }}</span></h4><div class="pl-text"><p>{{ t.refs_row1_text }}</p></div></div>
+          <div class="pl-row"><h4>{{ t.refs_row2_name }} <span class="pl-row-tag">· {{ t.refs_row2_tag }}</span></h4><div class="pl-text"><p>{{ t.refs_row2_text }}</p></div></div>
+        </div>
       </div>
     </section>
 
@@ -110,6 +114,19 @@ video{display:block}
         <div class="pl-phone-box" data-phone data-shots="a-map1,a-detail" aria-hidden="true"></div>
       </div>
     </div>
+
+    <section class="pl-sec">
+      <h2>{{ t.hyp_label }}</h2>
+      <div class="pl-sec-body">
+        <h3>{{ t.hyp_heading }}</h3>
+        <div>
+          <div class="pl-row"><h4>{{ t.hyp_row1_title }}</h4><div class="pl-text"><p>{{ t.hyp_row1_text }}</p></div></div>
+          <div class="pl-row"><h4>{{ t.hyp_row2_title }}</h4><div class="pl-text"><p>{{ t.hyp_row2_text }}</p></div></div>
+          <div class="pl-row"><h4>{{ t.hyp_row3_title }}</h4><div class="pl-text"><p>{{ t.hyp_row3_text }}</p></div></div>
+          <div class="pl-row"><h4>{{ t.hyp_row4_title }}</h4><div class="pl-text"><p>{{ t.hyp_row4_text }}</p></div></div>
+        </div>
+      </div>
+    </section>
 
     <section class="pl-sec">
       <h2>{{ t.flow_label }}</h2>
@@ -129,31 +146,6 @@ video{display:block}
         </div>
       </div>
     </div>
-
-    <section class="pl-sec">
-      <h2>{{ t.refs_label }}</h2>
-      <div class="pl-sec-body">
-        <h3>{{ t.refs_heading }}</h3>
-        <div class="pl-text"><p>{{ t.refs_text }}</p></div>
-        <div>
-          <div class="pl-row"><h4>Santander <span class="pl-row-tag">· {{ t.refs_row1_tag }}</span></h4><div class="pl-text"><p>{{ t.refs_row1_text }}</p></div></div>
-          <div class="pl-row"><h4>{{ t.refs_row2_name }} <span class="pl-row-tag">· {{ t.refs_row2_tag }}</span></h4><div class="pl-text"><p>{{ t.refs_row2_text }}</p></div></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="pl-sec">
-      <h2>{{ t.hyp_label }}</h2>
-      <div class="pl-sec-body">
-        <h3>{{ t.hyp_heading }}</h3>
-        <div>
-          <div class="pl-row"><h4>{{ t.hyp_row1_title }}</h4><div class="pl-text"><p>{{ t.hyp_row1_text }}</p></div></div>
-          <div class="pl-row"><h4>{{ t.hyp_row2_title }}</h4><div class="pl-text"><p>{{ t.hyp_row2_text }}</p></div></div>
-          <div class="pl-row"><h4>{{ t.hyp_row3_title }}</h4><div class="pl-text"><p>{{ t.hyp_row3_text }}</p></div></div>
-          <div class="pl-row"><h4>{{ t.hyp_row4_title }}</h4><div class="pl-text"><p>{{ t.hyp_row4_text }}</p></div></div>
-        </div>
-      </div>
-    </section>
 
     <section class="pl-sec">
       <h2>{{ t.entry_label }}</h2>
